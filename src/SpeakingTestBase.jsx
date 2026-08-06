@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+import { Link } from "react-router-dom";
 import saveTestResult from "./lib/saveTestResult";
 
 // Shared logic for every Speaking test (see master doc §4 — "base + config").
@@ -192,19 +193,32 @@ export default function SpeakingTestBase({ testNumber, theme, questions }) {
   const timeIsLow = timeLeft <= 10 && timeLeft > 0;
 
   return (
-    <div
-      aria-label={theme ? `Speaking test ${testNumber}: ${theme}` : `Speaking test ${testNumber}`}
-      style={{
-        fontFamily: "'Segoe UI', sans-serif",
-        maxWidth: 900,
-        margin: "auto",
-        background: "#ffffff",
-        borderRadius: 20,
-        overflow: "hidden",
-        boxShadow: "0 20px 50px rgba(0,0,0,0.15)",
-        border: "1px solid #e0e6ed",
-      }}
-    >
+    <div style={{ fontFamily: "'Segoe UI', sans-serif", maxWidth: 900, margin: "auto" }}>
+      <Link
+        to="/"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 6,
+          color: "#4a90e2",
+          textDecoration: "none",
+          fontWeight: "bold",
+          fontSize: 14,
+          margin: "0 0 12px 4px",
+        }}
+      >
+        ← Back to menu
+      </Link>
+      <div
+        aria-label={theme ? `Speaking test ${testNumber}: ${theme}` : `Speaking test ${testNumber}`}
+        style={{
+          background: "#ffffff",
+          borderRadius: 20,
+          overflow: "hidden",
+          boxShadow: "0 20px 50px rgba(0,0,0,0.15)",
+          border: "1px solid #e0e6ed",
+        }}
+      >
       <style>{`
         .nav-tab { flex: 1; padding: 15px; border: none; background: #f1f2f6; color: #636e72; cursor: pointer; font-weight: bold; transition: 0.3s; border-right: 1px solid #e0e6ed; font-size: 16px; }
         .nav-tab:hover { background: #dfe6e9; }
@@ -577,6 +591,7 @@ export default function SpeakingTestBase({ testNumber, theme, questions }) {
           </button>
         </div>
       )}
+      </div>
     </div>
   );
 }

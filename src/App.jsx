@@ -3,6 +3,27 @@ import Dashboard from "./Dashboard";
 import SpeakingMenu from "./SpeakingMenu";
 import GrammarMenu from "./GrammarMenu";
 import ModulePlaceholder from "./ModulePlaceholder";
+import WritingMenu from "./WritingMenu";
+import Writing1 from "./writing1";
+import Writing2 from "./writing2";
+import Writing3 from "./writing3";
+import Writing4 from "./writing4";
+import Writing5 from "./writing5";
+import Writing6 from "./writing6";
+import Writing7 from "./writing7";
+import Writing8 from "./writing8";
+import Writing9 from "./writing9";
+import Writing10 from "./writing10";
+import Writing11 from "./writing11";
+import Writing12 from "./writing12";
+import Writing13 from "./writing13";
+import Writing14 from "./writing14";
+import Writing15 from "./writing15";
+import Writing16 from "./writing16";
+import Writing17 from "./writing17";
+import Writing18 from "./writing18";
+import Writing19 from "./writing19";
+import Writing20 from "./writing20";
 import Grammar1 from "./grammar1";
 import Grammar2 from "./grammar2";
 import Grammar3 from "./grammar3";
@@ -72,7 +93,27 @@ export default function App() {
         <Route path="/grammar/test/18" element={<Grammar18 />} />
         <Route path="/grammar/test/19" element={<Grammar19 />} />
         <Route path="/grammar/test/20" element={<Grammar20 />} />
-        <Route path="/writing" element={<ModulePlaceholder moduleName="Writing" />} />
+        <Route path="/writing" element={<WritingMenu />} />
+        <Route path="/writing/test/1" element={<Writing1 />} />
+        <Route path="/writing/test/2" element={<Writing2 />} />
+        <Route path="/writing/test/3" element={<Writing3 />} />
+        <Route path="/writing/test/4" element={<Writing4 />} />
+        <Route path="/writing/test/5" element={<Writing5 />} />
+        <Route path="/writing/test/6" element={<Writing6 />} />
+        <Route path="/writing/test/7" element={<Writing7 />} />
+        <Route path="/writing/test/8" element={<Writing8 />} />
+        <Route path="/writing/test/9" element={<Writing9 />} />
+        <Route path="/writing/test/10" element={<Writing10 />} />
+        <Route path="/writing/test/11" element={<Writing11 />} />
+        <Route path="/writing/test/12" element={<Writing12 />} />
+        <Route path="/writing/test/13" element={<Writing13 />} />
+        <Route path="/writing/test/14" element={<Writing14 />} />
+        <Route path="/writing/test/15" element={<Writing15 />} />
+        <Route path="/writing/test/16" element={<Writing16 />} />
+        <Route path="/writing/test/17" element={<Writing17 />} />
+        <Route path="/writing/test/18" element={<Writing18 />} />
+        <Route path="/writing/test/19" element={<Writing19 />} />
+        <Route path="/writing/test/20" element={<Writing20 />} />
         <Route path="/speaking/test/1" element={<Speaking1 />} />
         <Route path="/speaking/test/2" element={<Speaking2 />} />
         <Route path="/speaking/test/3" element={<Speaking3 />} />

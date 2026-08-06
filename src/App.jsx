@@ -1,7 +1,18 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Dashboard from "./Dashboard";
 import SpeakingMenu from "./SpeakingMenu";
+import GrammarMenu from "./GrammarMenu";
 import ModulePlaceholder from "./ModulePlaceholder";
+import Grammar1 from "./grammar1";
+import Grammar2 from "./grammar2";
+import Grammar3 from "./grammar3";
+import Grammar4 from "./grammar4";
+import Grammar5 from "./grammar5";
+import Grammar6 from "./grammar6";
+import Grammar7 from "./grammar7";
+import Grammar8 from "./grammar8";
+import Grammar9 from "./grammar9";
+import Grammar10 from "./grammar10";
 import Speaking1 from "./speaking1";
 import Speaking2 from "./speaking2";
 import Speaking3 from "./speaking3";
@@ -30,7 +41,17 @@ export default function App() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/speaking" element={<SpeakingMenu />} />
         <Route path="/reading" element={<ModulePlaceholder moduleName="Reading" />} />
-        <Route path="/grammar" element={<ModulePlaceholder moduleName="Grammar" />} />
+        <Route path="/grammar" element={<GrammarMenu />} />
+        <Route path="/grammar/test/1" element={<Grammar1 />} />
+        <Route path="/grammar/test/2" element={<Grammar2 />} />
+        <Route path="/grammar/test/3" element={<Grammar3 />} />
+        <Route path="/grammar/test/4" element={<Grammar4 />} />
+        <Route path="/grammar/test/5" element={<Grammar5 />} />
+        <Route path="/grammar/test/6" element={<Grammar6 />} />
+        <Route path="/grammar/test/7" element={<Grammar7 />} />
+        <Route path="/grammar/test/8" element={<Grammar8 />} />
+        <Route path="/grammar/test/9" element={<Grammar9 />} />
+        <Route path="/grammar/test/10" element={<Grammar10 />} />
         <Route path="/writing" element={<ModulePlaceholder moduleName="Writing" />} />
         <Route path="/speaking/test/1" element={<Speaking1 />} />
         <Route path="/speaking/test/2" element={<Speaking2 />} />

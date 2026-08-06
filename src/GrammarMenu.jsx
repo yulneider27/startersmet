@@ -14,27 +14,36 @@ export default function GrammarMenu() {
         ← Back to Dashboard
       </Link>
       <h1 style={{ color: "#2c3e50" }}>Grammar Practice — MET Starters</h1>
-      <p style={{ color: "#7f8c8d", marginBottom: 30 }}>A2 level · 20 questions per block · 20 minutes each.</p>
+      <p style={{ color: "#7f8c8d", marginBottom: 30 }}>A2 &amp; B1 levels · 20 questions per block · 20 minutes each.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 12 }}>
-        {tests.map((n) => (
-          <Link
-            key={n}
-            to={`/grammar/test/${n}`}
-            style={{
-              display: "block",
-              padding: 16,
-              background: "#f1f2f6",
-              borderRadius: 10,
-              textDecoration: "none",
-              color: "#2c3e50",
-              fontWeight: "bold",
-              textAlign: "center",
-              border: "1px solid #e0e6ed",
-            }}
-          >
-            Block {n}
-          </Link>
-        ))}
+        {tests.map((n) => {
+          const level = grammarContent[n].level;
+          return (
+            <Link
+              key={n}
+              to={`/grammar/test/${n}`}
+              style={{
+                display: "block",
+                padding: 16,
+                background: "#f1f2f6",
+                borderRadius: 10,
+                textDecoration: "none",
+                color: "#2c3e50",
+                fontWeight: "bold",
+                textAlign: "center",
+                border: "1px solid #e0e6ed",
+                position: "relative",
+              }}
+            >
+              Block {n}
+              {level && (
+                <div style={{ fontWeight: "normal", fontSize: 11, color: "#7f8c8d", marginTop: 4, textTransform: "uppercase", letterSpacing: 0.5 }}>
+                  {level}
+                </div>
+              )}
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

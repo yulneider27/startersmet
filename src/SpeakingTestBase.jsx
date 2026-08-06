@@ -195,7 +195,7 @@ export default function SpeakingTestBase({ testNumber, theme, questions }) {
   return (
     <div style={{ fontFamily: "'Segoe UI', sans-serif", maxWidth: 900, margin: "auto" }}>
       <Link
-        to="/"
+        to="/speaking"
         style={{
           display: "inline-flex",
           alignItems: "center",

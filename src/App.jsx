@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Dashboard from "./Dashboard";
 import SpeakingMenu from "./SpeakingMenu";
+import ModulePlaceholder from "./ModulePlaceholder";
 import Speaking1 from "./speaking1";
 import Speaking2 from "./speaking2";
 import Speaking3 from "./speaking3";
@@ -25,7 +27,11 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<SpeakingMenu />} />
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/speaking" element={<SpeakingMenu />} />
+        <Route path="/reading" element={<ModulePlaceholder moduleName="Reading" />} />
+        <Route path="/grammar" element={<ModulePlaceholder moduleName="Grammar" />} />
+        <Route path="/writing" element={<ModulePlaceholder moduleName="Writing" />} />
         <Route path="/speaking/test/1" element={<Speaking1 />} />
         <Route path="/speaking/test/2" element={<Speaking2 />} />
         <Route path="/speaking/test/3" element={<Speaking3 />} />

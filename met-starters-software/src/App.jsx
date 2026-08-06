@@ -1,0 +1,52 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import SpeakingMenu from "./SpeakingMenu";
+import Speaking1 from "./speaking1";
+import Speaking2 from "./speaking2";
+import Speaking3 from "./speaking3";
+import Speaking4 from "./speaking4";
+import Speaking5 from "./speaking5";
+import Speaking6 from "./speaking6";
+import Speaking7 from "./speaking7";
+import Speaking8 from "./speaking8";
+import Speaking9 from "./speaking9";
+import Speaking10 from "./speaking10";
+import Speaking11 from "./speaking11";
+import Speaking12 from "./speaking12";
+import Speaking13 from "./speaking13";
+import Speaking14 from "./speaking14";
+import Speaking15 from "./speaking15";
+import Speaking16 from "./speaking16";
+import Speaking17 from "./speaking17";
+import Speaking18 from "./speaking18";
+import Speaking19 from "./speaking19";
+import Speaking20 from "./speaking20";
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<SpeakingMenu />} />
+        <Route path="/speaking/test/1" element={<Speaking1 />} />
+        <Route path="/speaking/test/2" element={<Speaking2 />} />
+        <Route path="/speaking/test/3" element={<Speaking3 />} />
+        <Route path="/speaking/test/4" element={<Speaking4 />} />
+        <Route path="/speaking/test/5" element={<Speaking5 />} />
+        <Route path="/speaking/test/6" element={<Speaking6 />} />
+        <Route path="/speaking/test/7" element={<Speaking7 />} />
+        <Route path="/speaking/test/8" element={<Speaking8 />} />
+        <Route path="/speaking/test/9" element={<Speaking9 />} />
+        <Route path="/speaking/test/10" element={<Speaking10 />} />
+        <Route path="/speaking/test/11" element={<Speaking11 />} />
+        <Route path="/speaking/test/12" element={<Speaking12 />} />
+        <Route path="/speaking/test/13" element={<Speaking13 />} />
+        <Route path="/speaking/test/14" element={<Speaking14 />} />
+        <Route path="/speaking/test/15" element={<Speaking15 />} />
+        <Route path="/speaking/test/16" element={<Speaking16 />} />
+        <Route path="/speaking/test/17" element={<Speaking17 />} />
+        <Route path="/speaking/test/18" element={<Speaking18 />} />
+        <Route path="/speaking/test/19" element={<Speaking19 />} />
+        <Route path="/speaking/test/20" element={<Speaking20 />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}

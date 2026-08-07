@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Dashboard from "./Dashboard";
 import SpeakingMenu from "./SpeakingMenu";
 import GrammarMenu from "./GrammarMenu";
-import ModulePlaceholder from "./ModulePlaceholder";
+import ReadingMenu from "./ReadingMenu";
 import WritingMenu from "./WritingMenu";
 import Writing1 from "./writing1";
 import Writing2 from "./writing2";
@@ -64,6 +64,26 @@ import Speaking17 from "./speaking17";
 import Speaking18 from "./speaking18";
 import Speaking19 from "./speaking19";
 import Speaking20 from "./speaking20";
+import Reading1 from "./reading1";
+import Reading2 from "./reading2";
+import Reading3 from "./reading3";
+import Reading4 from "./reading4";
+import Reading5 from "./reading5";
+import Reading6 from "./reading6";
+import Reading7 from "./reading7";
+import Reading8 from "./reading8";
+import Reading9 from "./reading9";
+import Reading10 from "./reading10";
+import Reading11 from "./reading11";
+import Reading12 from "./reading12";
+import Reading13 from "./reading13";
+import Reading14 from "./reading14";
+import Reading15 from "./reading15";
+import Reading16 from "./reading16";
+import Reading17 from "./reading17";
+import Reading18 from "./reading18";
+import Reading19 from "./reading19";
+import Reading20 from "./reading20";
 
 export default function App() {
   return (
@@ -71,7 +91,27 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Dashboard />} />
         <Route path="/speaking" element={<SpeakingMenu />} />
-        <Route path="/reading" element={<ModulePlaceholder moduleName="Reading" />} />
+        <Route path="/reading" element={<ReadingMenu />} />
+        <Route path="/reading/test/1" element={<Reading1 />} />
+        <Route path="/reading/test/2" element={<Reading2 />} />
+        <Route path="/reading/test/3" element={<Reading3 />} />
+        <Route path="/reading/test/4" element={<Reading4 />} />
+        <Route path="/reading/test/5" element={<Reading5 />} />
+        <Route path="/reading/test/6" element={<Reading6 />} />
+        <Route path="/reading/test/7" element={<Reading7 />} />
+        <Route path="/reading/test/8" element={<Reading8 />} />
+        <Route path="/reading/test/9" element={<Reading9 />} />
+        <Route path="/reading/test/10" element={<Reading10 />} />
+        <Route path="/reading/test/11" element={<Reading11 />} />
+        <Route path="/reading/test/12" element={<Reading12 />} />
+        <Route path="/reading/test/13" element={<Reading13 />} />
+        <Route path="/reading/test/14" element={<Reading14 />} />
+        <Route path="/reading/test/15" element={<Reading15 />} />
+        <Route path="/reading/test/16" element={<Reading16 />} />
+        <Route path="/reading/test/17" element={<Reading17 />} />
+        <Route path="/reading/test/18" element={<Reading18 />} />
+        <Route path="/reading/test/19" element={<Reading19 />} />
+        <Route path="/reading/test/20" element={<Reading20 />} />
         <Route path="/grammar" element={<GrammarMenu />} />
         <Route path="/grammar/test/1" element={<Grammar1 />} />
         <Route path="/grammar/test/2" element={<Grammar2 />} />

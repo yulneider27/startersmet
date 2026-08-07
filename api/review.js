@@ -1,33 +1,37 @@
-const { buildSystemPrompt, buildUserMessage, parseModelOutput } = require("../lib/prompts");
+// api/review.js — Vercel Serverless Function
+// ESY Starters Writing Coach
+//
+// Same contract as ESY's proven MET Writing Coach endpoint: returns raw
+// feedback text, and the frontend (WritingTestBase.jsx) parses the trailing
+// ESTIMATED_SCORE/CEFR_BAND block itself. The OpenAI key never reaches the
+// browser (master doc §10 rule 7) — the student never touches ChatGPT.
 
-// POST /api/review
-// Body: { tasks: [{ type: "short"|"extended", prompt: string, response: string }, ...] }
-// Never called directly by the student — the frontend (WritingTestBase.jsx)
-// calls this automatically when they finish a test. The OpenAI key never
-// reaches the browser (master doc §10 rule 7).
-module.exports = async function handler(req, res) {
+import { starterWritingEvaluatorPrompt, buildUserMessage } from "../lib/prompts/index.js";
+
+export default async function handler(req, res) {
   if (req.method !== "POST") {
-    res.status(405).json({ error: "Method not allowed" });
-    return;
+    return res.status(405).json({ error: "Method not allowed" });
   }
 
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
-    res.status(500).json({ error: "OPENAI_API_KEY is not configured on the server." });
-    return;
+    return res.status(500).json({ error: "OPENAI_API_KEY is not configured on the server." });
   }
 
   const { tasks } = req.body || {};
-  if (!Array.isArray(tasks) || tasks.length === 0) {
-    res.status(400).json({ error: "Missing or invalid 'tasks' in request body." });
-    return;
+  if (!tasks || !Array.isArray(tasks) || tasks.length === 0) {
+    return res.status(400).json({ error: "No tasks submitted." });
   }
 
-  try {
-    const systemPrompt = buildSystemPrompt();
-    const userMessage = buildUserMessage(tasks);
+  const hasAnyResponse = tasks.some((t) => (t.response || "").trim().length > 0);
+  if (!hasAnyResponse) {
+    return res.status(400).json({ error: "No responses were submitted for any task." });
+  }
 
-    const openaiResponse = await fetch("https://api.openai.com/v1/chat/completions", {
+  const userMessage = buildUserMessage(tasks);
+
+  try {
+    const response = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -35,45 +39,26 @@ module.exports = async function handler(req, res) {
       },
       body: JSON.stringify({
         model: "gpt-4o",
-        temperature: 0.4,
+        max_tokens: 2500,
+        temperature: 0.3,
         messages: [
-          { role: "system", content: systemPrompt },
+          { role: "system", content: starterWritingEvaluatorPrompt },
           { role: "user", content: userMessage },
         ],
       }),
     });
 
-    if (!openaiResponse.ok) {
-      const errText = await openaiResponse.text();
-      console.error("OpenAI error:", openaiResponse.status, errText);
-      res.status(502).json({ error: "The AI evaluator is unavailable right now. Please try again in a moment." });
-      return;
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error("OpenAI error:", data);
+      return res.status(500).json({ error: data.error?.message || "OpenAI API error." });
     }
 
-    const data = await openaiResponse.json();
-    const rawText = data.choices?.[0]?.message?.content || "";
-
-    const parsed = parseModelOutput(rawText);
-
-    if (parsed) {
-      res.status(200).json({
-        ok: true,
-        feedbackText: parsed.feedbackText,
-        estimatedScore: parsed.estimatedScore,
-        cefrBand: parsed.cefrBand,
-      });
-    } else {
-      // Still show the student something useful, but the caller must not
-      // save a score when parsing fails (master doc §7.5).
-      res.status(200).json({
-        ok: true,
-        feedbackText: rawText.trim() || "We couldn't generate feedback this time. Please try finishing the test again.",
-        estimatedScore: null,
-        cefrBand: null,
-      });
-    }
+    const feedback = data.choices?.[0]?.message?.content || "No feedback received.";
+    return res.status(200).json({ feedback });
   } catch (err) {
     console.error("review.js failed:", err);
-    res.status(500).json({ error: "Something went wrong while grading your test. Please try again." });
+    return res.status(500).json({ error: "Server error. Please try again." });
   }
-};
+}

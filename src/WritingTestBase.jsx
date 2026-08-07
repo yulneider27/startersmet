@@ -1,33 +1,108 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import saveTestResult from "./lib/saveTestResult";
 
 // Shared logic for every Writing test (see master doc §4 — "base + config").
 // Each writingN.jsx wrapper just passes testNumber/tasks here.
-// Unlike the old landing pages, the student never leaves the software or
-// touches ChatGPT manually — finishing the test calls /api/review.js, which
-// grades it with OpenAI on the server (master doc §9.1).
+// Feedback rendering, scoring parse, and the .txt download mirror ESY's
+// proven MET Writing Coach pattern — the student never leaves the software
+// or touches ChatGPT manually (master doc §9.1).
 
 const TOTAL_TIME = 2700; // 45 minutes
+
+function wordCount(text) {
+  if (!text || !text.trim()) return 0;
+  return text.trim().split(/\s+/).filter((w) => w.length > 0).length;
+}
+
+function pad(n) {
+  return n < 10 ? "0" + n : String(n);
+}
+
+// Extracts "ESTIMATED_SCORE: 42-48/100" and "CEFR_BAND: A2" from the AI's
+// free-text feedback. Returns null if the block isn't found — per master
+// doc §7.5, no score block means nothing gets saved to My Progress.
+function parseWritingScore(feedbackText) {
+  if (!feedbackText) return null;
+  const scoreMatch = feedbackText.match(/ESTIMATED_SCORE:\s*(\d{1,3})\s*-\s*(\d{1,3})\s*\/\s*100/i);
+  if (!scoreMatch) return null;
+  const cefrMatch = feedbackText.match(/CEFR_BAND:\s*(A1|A2|B1)/i);
+  const low = parseInt(scoreMatch[1], 10);
+  const high = parseInt(scoreMatch[2], 10);
+  return {
+    scoreRaw: Math.round((low + high) / 2),
+    scoreTotal: 100,
+    cefrLevel: cefrMatch ? cefrMatch[1].toUpperCase() : null,
+  };
+}
+
+function renderFeedback(text) {
+  if (!text) return null;
+  return text.split("\n").map((line, i) => {
+    if (!line.trim()) return <div key={i} style={{ height: 8 }} />;
+
+    if (line.startsWith("###")) {
+      return (
+        <div
+          key={i}
+          style={{ fontSize: 17, fontWeight: 700, color: "#0c1c2e", marginTop: 22, marginBottom: 8, paddingBottom: 6, borderBottom: "1px solid rgba(12,28,46,.08)" }}
+        >
+          {line.replace(/^###\s*/, "").replace(/\*\*/g, "")}
+        </div>
+      );
+    }
+
+    if (line.match(/^[✅⚠️❌]/)) {
+      const isGood = line.startsWith("✅");
+      const isWarn = line.startsWith("⚠️");
+      const bg = isGood ? "rgba(39,174,96,.07)" : isWarn ? "rgba(232,201,107,.1)" : "rgba(231,76,60,.07)";
+      const border = isGood ? "#27ae60" : isWarn ? "#e8c96b" : "#e74c3c";
+      return (
+        <div key={i} style={{ marginBottom: 10, padding: "10px 14px", background: bg, borderLeft: `3px solid ${border}`, borderRadius: 4, fontSize: 15, lineHeight: 1.65, color: "#0c1c2e", textAlign: "left" }}>
+          {line}
+        </div>
+      );
+    }
+
+    if (line.includes("Replace:") || (line.includes("→") && line.includes("«"))) {
+      return (
+        <div key={i} style={{ marginBottom: 8, padding: "8px 14px", background: "rgba(12,28,46,.04)", borderRadius: 4, fontSize: 14, fontFamily: "monospace", color: "#0c1c2e", lineHeight: 1.6, textAlign: "left" }}>
+          {line}
+        </div>
+      );
+    }
+
+    const parts = line.split(/(\*\*.*?\*\*)/g);
+    return (
+      <div key={i} style={{ fontSize: 15, lineHeight: 1.75, color: "rgba(12,28,46,.78)", marginBottom: 3, textAlign: "left" }}>
+        {parts.map((p, j) => (p.startsWith("**") && p.endsWith("**") ? <strong key={j} style={{ color: "#0c1c2e" }}>{p.slice(2, -2)}</strong> : p))}
+      </div>
+    );
+  });
+}
 
 export default function WritingTestBase({ testNumber, tasks }) {
   const [started, setStarted] = useState(false);
   const [isTimedMode, setIsTimedMode] = useState(true);
-  const [currentTask, setCurrentTask] = useState(0);
-  const [responses, setResponses] = useState({ 0: "", 1: "", 2: "", 3: "" });
+  const [activeTab, setActiveTab] = useState(0);
+  const [texts, setTexts] = useState({ 0: "", 1: "", 2: "", 3: "" });
   const [timeLeft, setTimeLeft] = useState(TOTAL_TIME);
   const [finished, setFinished] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [feedback, setFeedback] = useState(null);
 
   const timerRef = useRef(null);
+  const feedbackRef = useRef(null);
   const finishedRef = useRef(false);
+  const textsRef = useRef(texts);
+  const timeLeftRef = useRef(TOTAL_TIME);
 
   useEffect(() => {
-    finishedRef.current = finished;
-  }, [finished]);
-
+    textsRef.current = texts;
+  }, [texts]);
+  useEffect(() => {
+    timeLeftRef.current = timeLeft;
+  }, [timeLeft]);
   useEffect(() => {
     return () => clearInterval(timerRef.current);
   }, []);
@@ -37,117 +112,145 @@ export default function WritingTestBase({ testNumber, tasks }) {
     setStarted(true);
     if (timed) {
       timerRef.current = setInterval(() => {
-        if (finishedRef.current) return;
-        setTimeLeft((prev) => {
-          if (prev <= 1) {
-            finishTest(true);
+        setTimeLeft((t) => {
+          if (t <= 1) {
+            clearInterval(timerRef.current);
+            if (!finishedRef.current) triggerFinish();
             return 0;
           }
-          return prev - 1;
+          return t - 1;
         });
       }, 1000);
     }
   };
 
-  const formatTime = (t) => {
-    const m = Math.floor(t / 60);
-    const s = t % 60;
-    return `${m}:${s < 10 ? "0" + s : s}`;
-  };
+  const triggerFinish = () => handleFinish(textsRef.current, timeLeftRef.current);
 
-  const wordCount = (text) => {
-    const trimmed = text.trim();
-    if (!trimmed) return 0;
-    return trimmed.split(/\s+/).filter(Boolean).length;
-  };
-
-  const updateResponse = (index, text) => {
-    if (finished) return;
-    setResponses((prev) => ({ ...prev, [index]: text }));
-  };
-
-  const finishTest = async (timeExpired) => {
+  const handleFinish = async (currentTexts, currentTimeLeft) => {
     if (finishedRef.current) return;
     finishedRef.current = true;
     clearInterval(timerRef.current);
     setFinished(true);
-    setSubmitting(true);
-    setError(null);
+    setLoading(true);
 
-    const payloadTasks = tasks.map((t, i) => ({
+    setTimeout(() => {
+      feedbackRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 300);
+
+    const allTasks = tasks.map((t, i) => ({
+      index: i,
       type: t.type,
       prompt: t.prompt,
-      response: responses[i] || "",
+      response: (currentTexts[i] || "").trim(),
     }));
 
+    const hasAnyResponse = allTasks.some((t) => t.response.length > 0);
+    if (!hasAnyResponse) {
+      setFeedback({ error: "No responses were submitted for any task." });
+      setLoading(false);
+      return;
+    }
+
     try {
-      const res = await fetch("/api/review", {
+      const response = await fetch("/api/review", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tasks: payloadTasks }),
+        body: JSON.stringify({ tasks: allTasks }),
       });
 
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || "The AI evaluator is unavailable right now.");
+      const data = await response.json();
+
+      if (!response.ok) {
+        setFeedback({ error: data.error || "Could not connect to the AI evaluator." });
+        setLoading(false);
+        return;
       }
 
-      const data = await res.json();
-      setResult(data);
+      setFeedback({ raw: data.feedback });
+      generateDownload(currentTexts, data.feedback, isTimedMode ? TOTAL_TIME - currentTimeLeft : null);
 
-      // Master doc §7.5: only save a score if the model's output parsed
-      // cleanly. A failed parse should never write a broken score.
-      if (data.estimatedScore !== null && data.estimatedScore !== undefined) {
+      const parsed = parseWritingScore(data.feedback);
+      if (parsed) {
         saveTestResult({
           module: "writing",
           testNumber,
-          scoreRaw: data.estimatedScore,
-          scoreTotal: 100,
-          percentage: data.estimatedScore,
-          cefrLevel: data.cefrBand,
-          questionDetails: { responses: payloadTasks },
-          durationSeconds: isTimedMode ? TOTAL_TIME - timeLeft : null,
+          scoreRaw: parsed.scoreRaw,
+          scoreTotal: parsed.scoreTotal,
+          percentage: parsed.scoreRaw,
+          cefrLevel: parsed.cefrLevel,
+          questionDetails: { responses: allTasks },
+          durationSeconds: isTimedMode ? TOTAL_TIME - currentTimeLeft : null,
         });
       }
     } catch (err) {
-      setError(err.message || "Something went wrong while grading your test.");
-    } finally {
-      setSubmitting(false);
+      setFeedback({ error: "Connection error. Please try again." });
     }
+    setLoading(false);
   };
 
-  const handleFinishClick = () => {
+  const onClickFinish = () => {
+    if (finished || loading) return;
     if (window.confirm("Are you sure you want to finish? You won't be able to edit your answers after submitting.")) {
-      finishTest(false);
+      handleFinish(textsRef.current, timeLeftRef.current);
     }
   };
 
-  const task = tasks[currentTask];
-  const timeIsLow = isTimedMode && timeLeft <= 300 && timeLeft > 0;
+  const generateDownload = (currentTexts, feedbackText, timeSpentSecs) => {
+    let content = `=======================================\n`;
+    content += `   MET STARTERS WRITING — TEST ${testNumber}\n`;
+    content += `=======================================\n\n`;
+    if (timeSpentSecs !== null) {
+      const mins = Math.floor(timeSpentSecs / 60);
+      const secs = timeSpentSecs % 60;
+      content += `TIME SPENT: ${mins} minutes and ${secs} seconds\n\n`;
+    } else {
+      content += `MODE: Free practice (untimed)\n\n`;
+    }
+    tasks.forEach((t, i) => {
+      const txt = currentTexts[i] || "";
+      content += `---------------------------------------\n`;
+      content += ` TASK ${i + 1}\n`;
+      content += ` Prompt: ${t.prompt}\n`;
+      content += ` Word Count: ${wordCount(txt)}\n`;
+      content += `---------------------------------------\n`;
+      content += `Student's Response:\n${txt || "(No response submitted)"}\n\n`;
+    });
+    content += `=======================================\n`;
+    content += `ESY Starters Writing Coach — AI FEEDBACK\n`;
+    content += `=======================================\n\n`;
+    content += feedbackText;
+    content += `\n\n=======================================\nEnd of Submission.\n`;
+
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Test${testNumber}_Writing_Answers.txt`;
+    document.body.appendChild(a);
+    a.click();
+    URL.revokeObjectURL(url);
+    document.body.removeChild(a);
+  };
+
+  const mins = Math.floor(timeLeft / 60);
+  const secs = timeLeft % 60;
+  const timerWarning = isTimedMode && timeLeft <= 300;
 
   return (
-    <div style={{ fontFamily: "'Segoe UI', sans-serif", maxWidth: 1000, margin: "auto" }}>
-      <Link
-        to="/writing"
-        style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#2b2b52", textDecoration: "none", fontWeight: "bold", fontSize: 14, margin: "0 0 12px 4px" }}
-      >
+    <div style={{ fontFamily: "'Segoe UI', system-ui, sans-serif", maxWidth: 1000, margin: "auto" }}>
+      <Link to="/writing" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#0c1c2e", textDecoration: "none", fontWeight: "bold", fontSize: 14, margin: "0 0 12px 4px" }}>
         ← Back to menu
       </Link>
 
       <div style={{ background: "#fff", borderRadius: 12, boxShadow: "0 15px 40px rgba(0,0,0,0.1)", border: "1px solid #e0e6ed", overflow: "hidden", display: "flex", flexDirection: "column" }}>
         <style>{`
-          .writing-tab { flex: 1; min-width: 80px; padding: 15px; border: none; background: #f1f2f6; color: #7f8c8d; cursor: pointer; font-weight: bold; font-size: 15px; transition: 0.3s; border-right: 1px solid #dfe6e9; border-bottom: 3px solid transparent; }
-          .writing-tab:hover { background: #e0e6ed; }
-          .writing-tab.active { background: white; color: #2b2b52; border-bottom: 3px solid #2b2b52; }
-          .writing-area:focus { outline: none; border-color: #3498db; box-shadow: 0 0 8px rgba(52,152,219,0.2); }
-          @media (max-width: 600px) {
-            .writing-tab { padding: 12px 5px; font-size: 13px; }
-          }
+          @keyframes writing-spin { to { transform: rotate(360deg); } }
+          .writing-textarea::placeholder { color: #aab0bc; opacity: 1; }
         `}</style>
 
         {!started && (
           <div style={{ padding: "60px 40px", textAlign: "center", background: "#f8f9fa", minHeight: 450, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center" }}>
-            <h1 style={{ color: "#2b2b52", fontSize: 32, marginBottom: 10 }}>Starters Writing Practice: Test {testNumber}</h1>
+            <h1 style={{ color: "#0c1c2e", fontSize: 32, marginBottom: 10 }}>Starters Writing Practice: Test {testNumber}</h1>
             <p style={{ color: "#7f8c8d", fontSize: 18, maxWidth: 600, marginBottom: 40, lineHeight: 1.6 }}>
               You will complete 4 tasks. In the real exam, you have 45 minutes. Choose how you want to practice today:
             </p>
@@ -160,7 +263,7 @@ export default function WritingTestBase({ testNumber, tasks }) {
               </button>
               <button
                 onClick={() => startTest(false)}
-                style={{ background: "#4a90e2", color: "white", border: "none", padding: "18px 35px", borderRadius: 10, fontSize: 16, fontWeight: "bold", cursor: "pointer", boxShadow: "0 8px 15px rgba(74,144,226,0.3)" }}
+                style={{ background: "#0c1c2e", color: "#e8c96b", border: "2px solid #e8c96b", padding: "18px 35px", borderRadius: 10, fontSize: 16, fontWeight: "bold", cursor: "pointer" }}
               >
                 📝 FREE PRACTICE (NO TIMER)
               </button>
@@ -169,129 +272,143 @@ export default function WritingTestBase({ testNumber, tasks }) {
         )}
 
         {started && (
-          <div style={{ display: "flex", flexDirection: "column", width: "100%" }}>
-            <div style={{ background: "#2b2b52", color: "white", padding: "20px 30px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 15 }}>
+          <>
+            <div style={{ background: "#0c1c2e", color: "#fff", padding: "20px 30px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 15 }}>
               <div>
-                <h2 style={{ margin: 0, fontSize: 20, letterSpacing: 1 }}>MET STARTERS WRITING: TEST {testNumber}</h2>
-                <span style={{ fontSize: 13, opacity: 0.8 }}>4 Tasks</span>
+                <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, letterSpacing: 1 }}>MET STARTERS WRITING: TEST {testNumber}</h2>
+                <span style={{ fontSize: 13, color: "rgba(255,255,255,.5)" }}>{tasks.length} Tasks</span>
               </div>
-              <div style={{ background: "rgba(255,255,255,0.1)", padding: "8px 25px", borderRadius: 6, border: "1px solid rgba(255,255,255,0.2)", textAlign: "center", minWidth: 120 }}>
-                <span style={{ fontSize: 11, textTransform: "uppercase", display: "block" }}>{isTimedMode ? "Time Remaining" : "Mode"}</span>
-                <div style={{ fontSize: isTimedMode ? 24 : 20, fontWeight: "bold", fontFamily: "monospace", color: timeIsLow ? "#e74c3c" : "white" }}>
-                  {isTimedMode ? formatTime(timeLeft) : "FREE"}
+              <div style={{ background: "rgba(255,255,255,.08)", padding: "10px 28px", borderRadius: 8, border: `1px solid ${timerWarning ? "#e8c96b" : "rgba(255,255,255,.15)"}`, textAlign: "center", minWidth: 120 }}>
+                <span style={{ fontSize: 12, textTransform: "uppercase", display: "block", color: "rgba(255,255,255,.45)" }}>{isTimedMode ? "Time Remaining" : "Mode"}</span>
+                <div style={{ fontSize: isTimedMode ? 24 : 20, fontWeight: 700, fontFamily: "monospace", color: timerWarning ? "#e8c96b" : "#fff" }}>
+                  {isTimedMode ? `${pad(mins)}:${pad(secs)}` : "FREE"}
                 </div>
               </div>
             </div>
 
             <div style={{ display: "flex", background: "#f1f2f6", borderBottom: "1px solid #e0e6ed", flexWrap: "wrap" }}>
               {tasks.map((t, i) => (
-                <button key={i} className={i === currentTask ? "writing-tab active" : "writing-tab"} onClick={() => setCurrentTask(i)}>
+                <button
+                  key={i}
+                  onClick={() => setActiveTab(i)}
+                  style={{
+                    flex: 1,
+                    minWidth: 80,
+                    padding: 15,
+                    border: "none",
+                    borderRight: "1px solid #dfe6e9",
+                    borderBottom: `3px solid ${activeTab === i ? "#0c1c2e" : "transparent"}`,
+                    background: activeTab === i ? "#fff" : "#f1f2f6",
+                    color: activeTab === i ? "#0c1c2e" : "#7f8c8d",
+                    cursor: "pointer",
+                    fontWeight: "bold",
+                    fontSize: 15,
+                    fontFamily: "inherit",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 8,
+                  }}
+                >
                   TASK {i + 1}
+                  {texts[i]?.trim() && <span style={{ width: 8, height: 8, borderRadius: "50%", background: finished ? "#e8c96b" : "#27ae60", flexShrink: 0 }} />}
                 </button>
               ))}
             </div>
 
-            <div style={{ padding: 30, background: "#fafafa", minHeight: 400 }}>
-              {!finished && (
-                <div>
-                  <div style={{ background: "#e8f4f8", borderLeft: "5px solid #3498db", padding: 20, borderRadius: 4, marginBottom: 20, color: "#2c3e50", fontSize: 16, lineHeight: 1.6 }}>
-                    <strong style={{ fontSize: 16 }}>{task.type === "extended" ? "Task 4 (Extended Response)" : `Task ${currentTask + 1} (Short Question)`}</strong>
+            <div style={{ padding: 30, background: "#fafafa" }}>
+              {tasks.map((t, i) => (
+                <div key={i} style={{ display: activeTab === i ? "block" : "none" }}>
+                  <div style={{ background: "#e8f4f8", borderLeft: "5px solid #0c1c2e", padding: "20px 24px", borderRadius: 4, marginBottom: 20, color: "#2c3e50", fontSize: 16, lineHeight: 1.65 }}>
+                    <strong style={{ fontSize: 16 }}>{t.type === "extended" ? "Task 4 (Extended Response)" : `Task ${i + 1} (Short Question)`}</strong>
                     <br />
                     <br />
-                    {task.prompt}
+                    {t.prompt}
                   </div>
                   <textarea
-                    value={responses[currentTask]}
-                    onChange={(e) => updateResponse(currentTask, e.target.value)}
-                    className="writing-area"
+                    value={texts[i]}
+                    onChange={(e) => !finished && setTexts((prev) => ({ ...prev, [i]: e.target.value }))}
+                    readOnly={finished}
+                    className="writing-textarea"
                     spellCheck={false}
                     autoComplete="off"
                     autoCorrect="off"
                     autoCapitalize="off"
-                    placeholder={`Start typing your response for Task ${currentTask + 1} here...`}
-                    style={{ width: "100%", height: 280, padding: 20, border: "1px solid #bdc3c7", borderRadius: 8, fontFamily: "'Segoe UI', sans-serif", fontSize: 16, lineHeight: 1.6, resize: "vertical", boxSizing: "border-box", color: "#2c3e50", background: "#ffffff" }}
+                    placeholder={`Start typing your response for Task ${i + 1} here...`}
+                    style={{
+                      width: "100%",
+                      height: 280,
+                      padding: 20,
+                      border: "1px solid #bdc3c7",
+                      borderRadius: 8,
+                      fontFamily: "'Segoe UI', sans-serif",
+                      fontSize: 16,
+                      lineHeight: 1.6,
+                      resize: "vertical",
+                      boxSizing: "border-box",
+                      background: finished ? "#f1f2f6" : "#ffffff",
+                      color: "#2c3e50",
+                      cursor: finished ? "default" : "text",
+                      outline: "none",
+                    }}
                   />
                   <div style={{ textAlign: "right", marginTop: 10, fontSize: 14, color: "#7f8c8d" }}>
-                    Word count: <span style={{ fontWeight: "bold", color: "#2b2b52" }}>{wordCount(responses[currentTask])}</span>
+                    Word count: <strong style={{ color: "#0c1c2e" }}>{wordCount(texts[i])}</strong>
                   </div>
                 </div>
-              )}
-
-              {finished && (
-                <div>
-                  <div style={{ background: "#e8f4f8", borderLeft: "5px solid #3498db", padding: 20, borderRadius: 4, marginBottom: 20, color: "#2c3e50", fontSize: 16, lineHeight: 1.6, opacity: 0.85 }}>
-                    <strong style={{ fontSize: 16 }}>{task.type === "extended" ? "Task 4 (Extended Response)" : `Task ${currentTask + 1} (Short Question)`}</strong>
-                    <br />
-                    <br />
-                    {task.prompt}
-                  </div>
-                  <div style={{ width: "100%", minHeight: 280, padding: 20, border: "1px solid #dfe6e9", borderRadius: 8, background: "#f1f2f6", color: "#34495e", fontSize: 16, lineHeight: 1.6, whiteSpace: "pre-wrap" }}>
-                    {responses[currentTask] || "(No response provided)"}
-                  </div>
-
-                  <div style={{ marginTop: 30, background: "#e8f4f8", padding: 25, borderRadius: 8, borderLeft: "5px solid #27ae60", boxShadow: "0 4px 15px rgba(0,0,0,0.05)" }}>
-                    {submitting && (
-                      <p style={{ margin: 0, color: "#2c3e50", fontSize: 16 }}>⏳ Grading your test with AI, this takes a few seconds...</p>
-                    )}
-
-                    {!submitting && error && (
-                      <div>
-                        <p style={{ margin: 0, color: "#c0392b", fontWeight: "bold" }}>⚠ {error}</p>
-                        <button
-                          onClick={() => finishTest(false)}
-                          style={{ marginTop: 15, background: "#4a90e2", color: "white", border: "none", padding: "10px 20px", borderRadius: 6, fontWeight: "bold", cursor: "pointer" }}
-                        >
-                          Try Again
-                        </button>
-                      </div>
-                    )}
-
-                    {!submitting && !error && result && (
-                      <div>
-                        <h3 style={{ marginTop: 0, color: "#2b2b52", fontSize: 20 }}>🎉 Here's your feedback</h3>
-                        {result.estimatedScore !== null && result.estimatedScore !== undefined && (
-                          <div style={{ display: "flex", gap: 20, marginBottom: 15, flexWrap: "wrap" }}>
-                            <div style={{ background: "white", padding: "10px 20px", borderRadius: 8, border: "1px solid #dfe6e9" }}>
-                              <div style={{ fontSize: 11, color: "#7f8c8d", textTransform: "uppercase" }}>Estimated Score</div>
-                              <div style={{ fontSize: 22, fontWeight: "bold", color: "#2b2b52" }}>{result.estimatedScore}/100</div>
-                            </div>
-                            <div style={{ background: "white", padding: "10px 20px", borderRadius: 8, border: "1px solid #dfe6e9" }}>
-                              <div style={{ fontSize: 11, color: "#7f8c8d", textTransform: "uppercase" }}>CEFR Band</div>
-                              <div style={{ fontSize: 22, fontWeight: "bold", color: "#2b2b52" }}>{result.cefrBand}</div>
-                            </div>
-                          </div>
-                        )}
-                        <p style={{ color: "#2c3e50", fontSize: 16, lineHeight: 1.7, whiteSpace: "pre-wrap", margin: 0 }}>{result.feedbackText}</p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
+              ))}
             </div>
 
             <div style={{ padding: "20px 30px", background: "#e0e6ed", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 15 }}>
               <span style={{ fontSize: 14, color: "#2c3e50" }}>
-                {finished ? "Practice finished. Feedback is above." : "You can navigate between tabs. Your text will not be deleted."}
+                {finished ? "✅ Submitted — scroll down to see your ESY feedback." : "You can navigate between tabs. Your text will not be deleted."}
               </span>
               <button
-                onClick={handleFinishClick}
-                disabled={finished}
+                onClick={onClickFinish}
+                disabled={finished || loading}
                 style={{
-                  background: finished ? "#95a5a6" : "#27ae60",
-                  color: "white",
-                  border: "none",
+                  background: finished ? "#95a5a6" : "#0c1c2e",
+                  color: finished ? "#fff" : "#e8c96b",
+                  border: `2px solid ${finished ? "transparent" : "#e8c96b"}`,
                   padding: "12px 30px",
-                  borderRadius: 6,
+                  borderRadius: 8,
                   fontWeight: "bold",
                   fontSize: 16,
                   cursor: finished ? "not-allowed" : "pointer",
-                  boxShadow: finished ? "none" : "0 5px 15px rgba(39,174,96,0.3)",
+                  opacity: loading ? 0.7 : 1,
                 }}
               >
-                {finished ? "PRACTICE COMPLETED" : "FINISH & GET FEEDBACK"}
+                {loading ? "⏳ ESY Coach is reviewing..." : finished ? "PRACTICE COMPLETED" : "✦ CHECK MY WRITING"}
               </button>
             </div>
-          </div>
+
+            {(loading || feedback) && (
+              <div ref={feedbackRef}>
+                <div style={{ background: "#0c1c2e", padding: "18px 30px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#e8c96b" }} />
+                    <span style={{ color: "#fff", fontWeight: 600, fontSize: 15, letterSpacing: ".06em", textTransform: "uppercase" }}>ESY Starters Writing Coach</span>
+                  </div>
+                  {!loading && feedback?.raw && (
+                    <span style={{ fontSize: 13, color: "rgba(255,255,255,.4)" }}>Use the TASK tabs above to compare your writing</span>
+                  )}
+                </div>
+
+                <div style={{ padding: "28px 30px", minHeight: 200, maxHeight: 560, overflowY: "auto", background: "#fff" }}>
+                  {loading && (
+                    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: 180, gap: 18 }}>
+                      <div style={{ width: 40, height: 40, border: "3px solid #e8c96b", borderTop: "3px solid transparent", borderRadius: "50%", animation: "writing-spin 1s linear infinite" }} />
+                      <p style={{ color: "rgba(12,28,46,.4)", fontSize: 15, margin: 0 }}>ESY Coach is reviewing all your tasks…</p>
+                    </div>
+                  )}
+                  {!loading && feedback?.error && (
+                    <div style={{ color: "#c0392b", fontSize: 15, background: "#fff0f0", border: "1px solid rgba(220,50,50,.15)", borderRadius: 6, padding: "14px 18px" }}>{feedback.error}</div>
+                  )}
+                  {!loading && feedback?.raw && <div style={{ textAlign: "left" }}>{renderFeedback(feedback.raw)}</div>}
+                </div>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

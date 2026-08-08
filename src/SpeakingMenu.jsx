@@ -10,7 +10,7 @@ export default function SpeakingMenu() {
 
   return (
     <div style={{ maxWidth: 900, margin: "40px auto", fontFamily: "'Segoe UI', sans-serif", padding: "0 20px" }}>
-      <Link to="/" style={{ display: "inline-block", color: "#4a90e2", textDecoration: "none", fontWeight: "bold", fontSize: 14, marginBottom: 16 }}>
+      <Link to="/" style={{ display: "inline-block", color: "#0c1c2e", textDecoration: "none", fontWeight: "bold", fontSize: 14, marginBottom: 16 }}>
         ← Back to Dashboard
       </Link>
       <h1 style={{ color: "#2c3e50" }}>Speaking Practice — MET Starters</h1>

@@ -200,7 +200,7 @@ export default function SpeakingTestBase({ testNumber, theme, questions }) {
           display: "inline-flex",
           alignItems: "center",
           gap: 6,
-          color: "#4a90e2",
+          color: "#0c1c2e",
           textDecoration: "none",
           fontWeight: "bold",
           fontSize: 14,
@@ -220,9 +220,9 @@ export default function SpeakingTestBase({ testNumber, theme, questions }) {
         }}
       >
       <style>{`
-        .nav-tab { flex: 1; padding: 15px; border: none; background: #f1f2f6; color: #636e72; cursor: pointer; font-weight: bold; transition: 0.3s; border-right: 1px solid #e0e6ed; font-size: 16px; }
+        .nav-tab { flex: 1; padding: 15px; border: none; background: #f1f2f6; color: #7f8c8d; cursor: pointer; font-weight: bold; transition: 0.3s; border-right: 1px solid #e0e6ed; font-size: 16px; }
         .nav-tab:hover { background: #dfe6e9; }
-        .nav-tab.active { background: white; color: #2d3436; border-bottom: 4px solid #4a90e2; }
+        .nav-tab.active { background: white; color: #0c1c2e; border-bottom: 4px solid #e8c96b; }
         @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
         @media (max-width: 600px) {
           .mobile-padding { padding: 25px 15px !important; }
@@ -256,15 +256,16 @@ export default function SpeakingTestBase({ testNumber, theme, questions }) {
           <button
             onClick={startTest}
             style={{
-              background: "#4a90e2",
-              color: "white",
+              background: "#0c1c2e",
+              color: "#e8c96b",
               border: "none",
               padding: "18px 40px",
               borderRadius: 12,
               fontSize: 18,
               fontWeight: "bold",
               cursor: "pointer",
-              boxShadow: "0 10px 20px rgba(74,144,226,0.3)",
+              boxShadow: "0 10px 20px rgba(12,28,46,0.3)",
+              letterSpacing: ".02em",
             }}
           >
             🎙️ START PRACTICE
@@ -276,7 +277,7 @@ export default function SpeakingTestBase({ testNumber, theme, questions }) {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              background: "#4a90e2",
+              background: "#0c1c2e",
               color: "white",
               padding: "20px 30px",
               display: "flex",
@@ -286,9 +287,9 @@ export default function SpeakingTestBase({ testNumber, theme, questions }) {
           >
             <div>
               <h1 style={{ margin: 0, fontSize: 22, letterSpacing: 1 }}>SPEAKING: TEST {testNumber}</h1>
-              <span style={{ fontSize: 12, opacity: 0.9, textTransform: "uppercase" }}>Time Limit: 60 Seconds</span>
+              <span style={{ fontSize: 12, color: "rgba(255,255,255,.5)", textTransform: "uppercase", letterSpacing: ".08em" }}>Time Limit: 60 Seconds</span>
             </div>
-            <div style={{ background: "rgba(255,255,255,0.2)", padding: "8px 20px", borderRadius: 8, fontWeight: "bold", fontSize: 16 }}>
+            <div style={{ background: "rgba(255,255,255,.08)", border: "1px solid rgba(255,255,255,.2)", color: "#e8c96b", padding: "8px 20px", borderRadius: 8, fontWeight: "bold", fontSize: 14 }}>
               Free Practice Mode
             </div>
           </div>
@@ -371,7 +372,7 @@ export default function SpeakingTestBase({ testNumber, theme, questions }) {
                 <div
                   style={{
                     width: `${progressPct}%`,
-                    background: timeIsLow ? "#e74c3c" : "#27ae60",
+                    background: timeIsLow ? "#e74c3c" : "#0c1c2e",
                     height: "100%",
                     borderRadius: 10,
                     transition: "width 1s linear",
@@ -498,8 +499,8 @@ export default function SpeakingTestBase({ testNumber, theme, questions }) {
             <button
               onClick={finishPractice}
               style={{
-                background: "#4a90e2",
-                color: "white",
+                background: "#0c1c2e",
+                color: "#e8c96b",
                 border: "none",
                 padding: "12px 35px",
                 borderRadius: 8,
@@ -528,7 +529,7 @@ export default function SpeakingTestBase({ testNumber, theme, questions }) {
             alignItems: "center",
           }}
         >
-          <h1 style={{ color: "#27ae60", fontSize: 36, marginBottom: 10 }}>Great Job! 🎉</h1>
+          <h1 style={{ color: "#0c1c2e", fontSize: 36, marginBottom: 10 }}>Great Job! 🎉</h1>
           <p style={{ color: "#7f8c8d", fontSize: 16, maxWidth: 500, marginBottom: 20, lineHeight: 1.6 }}>
             You have completed your Starters Speaking Practice. You can download your answers below to send them to
             your teacher!
@@ -577,8 +578,8 @@ export default function SpeakingTestBase({ testNumber, theme, questions }) {
           <button
             onClick={restart}
             style={{
-              background: "#4a90e2",
-              color: "white",
+              background: "#0c1c2e",
+              color: "#e8c96b",
               border: "none",
               padding: "15px 35px",
               borderRadius: 12,

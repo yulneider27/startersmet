@@ -5,7 +5,8 @@ import { supabase } from "./supabaseClient";
 /* Adapted from the MET software dashboard for MET Starters.
    Removed: MET YUL COACH (not in Starters scope — master doc has no mention of it).
    Removed: Listening (still an open decision in the master doc §5/§11).
-   "My Progress" stays locked until myprogress.jsx + useTestProgress exist. */
+   "My Progress" nav item removed for now (user request) — total session count
+   removed too, since it wasn't being used. */
 
 const NEW_CONTENT_FLAGS = {
   // Turn on when a module gets a content rotation students should notice.
@@ -18,10 +19,9 @@ const MODULE_ROUTES = {
   grammar: "/grammar",
 };
 
-// "soon" = visible but locked (no route built yet, e.g. My Progress).
+// "soon" = visible but locked (no route built yet).
 const MODULE_STATUS = {
   dashboard: "live",
-  progress: "soon",
   speaking: "live",
   writing: "live",
   reading: "live",
@@ -30,7 +30,6 @@ const MODULE_STATUS = {
 
 const NAV_ITEMS = [
   { key: "dashboard", label: "Dashboard", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg> },
-  { key: "progress", label: "My Progress", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 3v18h18" /><path d="M7 15l4-5 3 3 5-7" /></svg> },
   { key: "speaking", label: "Speaking Practice", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="23" /><line x1="8" y1="23" x2="16" y2="23" /></svg> },
   { key: "writing", label: "Writing Practice", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" /></svg> },
   { key: "reading", label: "Reading Practice", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg> },
@@ -52,7 +51,6 @@ export default function Dashboard() {
   const [daysLeft, setDaysLeft] = useState(null);
   const [subActive, setSubActive] = useState(null);
   const [isExpired, setIsExpired] = useState(false);
-  const [sessionCount, setSessionCount] = useState(null);
 
   const today = new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 
@@ -82,12 +80,6 @@ export default function Dashboard() {
         setDaysLeft(days);
         setIsExpired(!sub.active || diff <= 0);
       }
-
-      const { count } = await supabase
-        .from("test_results")
-        .select("id", { count: "exact", head: true })
-        .eq("email", email.toLowerCase().trim());
-      if (typeof count === "number") setSessionCount(count);
     };
     load();
   }, []);
@@ -151,7 +143,7 @@ export default function Dashboard() {
         .greeting-name { font-family: 'DM Serif Display', serif; font-size: 28px; color: #0c1c2e; font-weight: 400; letter-spacing: -.01em; }
         .topbar-right { display: flex; align-items: center; gap: 10px; }
         .date-chip { font-size: 11.5px; color: rgba(12,28,46,.45); background: #fff; border: 1px solid rgba(12,28,46,.09); border-radius: 6px; padding: 6px 12px; font-weight: 400; }
-        .summary-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 36px; }
+        .summary-row { display: grid; grid-template-columns: minmax(0, 340px); gap: 14px; margin-bottom: 36px; }
         .sum-card { background: #fff; border: 1px solid rgba(12,28,46,.08); border-radius: 10px; padding: 22px 24px; position: relative; overflow: hidden; }
         .sum-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
         .sum-card.c2::after { background: #1a7a52; }
@@ -295,11 +287,6 @@ export default function Dashboard() {
                   ? "1 day remaining — renew soon!"
                   : `days remaining · ${subActive ? "Active" : "Inactive"}`}
               </div>
-            </div>
-            <div className="sum-card c3">
-              <div className="sum-label">Total Practice Sessions</div>
-              <div className="sum-value">{sessionCount === null ? "—" : sessionCount}</div>
-              <div className="sum-sub">Across all skills</div>
             </div>
           </div>
           <div className="section-head">

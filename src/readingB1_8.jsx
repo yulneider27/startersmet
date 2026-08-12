@@ -131,7 +131,6 @@ export default function ReadingB1_8() {
     const saved = answers[`${pi}-${qi}`];
     const correct = examDB[pi].questions[qi].ans;
     if (!finished) {
-      if (saved === oi) return { ...base, borderColor: "#0c1c2e", background: "#eef0f4" };
       return base;
     }
     if (oi === correct && saved === oi)   return { ...base, borderColor: "#27ae60", background: "#eafaf1" };

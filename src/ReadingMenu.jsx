@@ -3,12 +3,16 @@ import readingContent from "./readingContent";
 
 // Temporary menu — no progress tracking yet (needs the Supabase-backed
 // useTestProgress hook from the master doc §7.3, still pending).
-// A2 (tests 1-10) and B1 (tests 11-20) share one menu, badged by level —
-// same pattern as GrammarMenu.
+// A2 (tests 1-10), B1 (tests 11-20), and B1+ (tests 21-30) share one menu,
+// badged by level — same pattern as GrammarMenu.
 export default function ReadingMenu() {
   const tests = Object.keys(readingContent)
     .map(Number)
     .sort((a, b) => a - b);
+
+  // Each level group is displayed as its own "Test 1..10" — offset by
+  // however many tests come before it in the content bank.
+  const LEVEL_OFFSET = { A2: 0, B1: 10, "B1+": 20 };
 
   return (
     <div style={{ maxWidth: 900, margin: "40px auto", fontFamily: "'Segoe UI', sans-serif", padding: "0 20px" }}>
@@ -16,11 +20,11 @@ export default function ReadingMenu() {
         ← Back to Dashboard
       </Link>
       <h1 style={{ color: "#2c3e50" }}>Reading Practice — MET Starters</h1>
-      <p style={{ color: "#7f8c8d", marginBottom: 30 }}>A2 &amp; B1 levels · 2 parts, 15 questions per test · 45 minutes each.</p>
+      <p style={{ color: "#7f8c8d", marginBottom: 30 }}>A2, B1 &amp; B1+ levels · 2 parts, 15 questions per test · 45 minutes each.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 12 }}>
         {tests.map((n) => {
           const { level } = readingContent[n];
-          const displayNum = level === "B1" ? n - 10 : n;
+          const displayNum = n - (LEVEL_OFFSET[level] ?? 0);
           return (
             <Link
               key={n}

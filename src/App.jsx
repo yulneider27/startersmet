@@ -89,6 +89,16 @@ import Reading17 from "./reading17";
 import Reading18 from "./reading18";
 import Reading19 from "./reading19";
 import Reading20 from "./reading20";
+import Reading21 from "./reading21";
+import Reading22 from "./reading22";
+import Reading23 from "./reading23";
+import Reading24 from "./reading24";
+import Reading25 from "./reading25";
+import Reading26 from "./reading26";
+import Reading27 from "./reading27";
+import Reading28 from "./reading28";
+import Reading29 from "./reading29";
+import Reading30 from "./reading30";
 
 // Auth routes (/login, /register, /reset-password, /admin) are public —
 // they can't be behind ProtectedRoute or nobody could ever sign in.
@@ -128,6 +138,16 @@ export default function App() {
         <Route path="/reading/test/18" element={<ProtectedRoute><Reading18 /></ProtectedRoute>} />
         <Route path="/reading/test/19" element={<ProtectedRoute><Reading19 /></ProtectedRoute>} />
         <Route path="/reading/test/20" element={<ProtectedRoute><Reading20 /></ProtectedRoute>} />
+        <Route path="/reading/test/21" element={<ProtectedRoute><Reading21 /></ProtectedRoute>} />
+        <Route path="/reading/test/22" element={<ProtectedRoute><Reading22 /></ProtectedRoute>} />
+        <Route path="/reading/test/23" element={<ProtectedRoute><Reading23 /></ProtectedRoute>} />
+        <Route path="/reading/test/24" element={<ProtectedRoute><Reading24 /></ProtectedRoute>} />
+        <Route path="/reading/test/25" element={<ProtectedRoute><Reading25 /></ProtectedRoute>} />
+        <Route path="/reading/test/26" element={<ProtectedRoute><Reading26 /></ProtectedRoute>} />
+        <Route path="/reading/test/27" element={<ProtectedRoute><Reading27 /></ProtectedRoute>} />
+        <Route path="/reading/test/28" element={<ProtectedRoute><Reading28 /></ProtectedRoute>} />
+        <Route path="/reading/test/29" element={<ProtectedRoute><Reading29 /></ProtectedRoute>} />
+        <Route path="/reading/test/30" element={<ProtectedRoute><Reading30 /></ProtectedRoute>} />
         <Route path="/grammar" element={<ProtectedRoute><GrammarMenu /></ProtectedRoute>} />
         <Route path="/grammar/test/1" element={<ProtectedRoute><Grammar1 /></ProtectedRoute>} />
         <Route path="/grammar/test/2" element={<ProtectedRoute><Grammar2 /></ProtectedRoute>} />

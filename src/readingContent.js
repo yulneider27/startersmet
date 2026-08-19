@@ -1,5 +1,8 @@
 // Content bank for the Reading module (MET Starters).
-// 20 tests total: 1-10 = A2 level, 11-20 = B1 level (mirrors the Grammar A2/B1 split).
+// 30 tests total: 1-10 = A2 level, 11-20 = B1 level, 21-30 = B1+ level
+// (B1+ added later: same 2-part shape as B1, but tougher passages and
+// noticeably harder, better-anchored distractors — see the review notes
+// in the project doc for the distractor-design rules used).
 // Each test has 2 parts: Part 1 = single short passage (5 questions),
 // Part 2 = multi-text set (10 questions, incl. cross-text synthesis).
 // timeLimitSeconds is fixed at 2700 (45 min) for every test, per the source material.
@@ -1222,6 +1225,606 @@ const readingContent = {
           { q: "8. (Section C) According to Mark, what is a major advantage of having a house on wheels?", opts: ["They can avoid paying for electricity.", "They can travel to different locations easily.", "They can hide from their annoying neighbors.", "They can drive the house directly into the supermarket."], ans: 1 },
           { q: "9. (Cross-Text) How does the interview in Section C support the points made in Section B?", opts: ["It shows that couples always disagree about giving up a traditional home.", "It proves that tiny houses are too small for more than one person to live in comfortably.", "It explains the specific materials used to build a house on wheels.", "Mark and Lisa's debt-free lifestyle is a real-life example of the financial freedom described in Section B."], ans: 3 },
           { q: "10. (Cross-Text) Based on the three sections, if Mark and Lisa went to the event in Section A, what could they do?", opts: ["They could answer people's questions about living in a space under 400 square feet.", "They could buy a massive 1,000-square-foot house.", "They could complain to the builders about their large mortgage.", "They could learn how to play live music."], ans: 0 },
+        ],
+      },
+    ],
+  },
+  21: {
+    title: "MET READING PRACTICE - B1+ TEST 1",
+    level: "B1+",
+    timeLimitSeconds: 2700,
+    parts: [
+      {
+        title: "Passage 1: The Burr That Built an Industry",
+        level: "B1+ — history / invention story",
+        text: [
+          "In 1941, a Swiss engineer named George de Mestral took his dog for a walk in the Alps. When he got home, he noticed that his socks and his dog's fur were covered in small, stubborn burrs from a nearby plant. Instead of simply pulling them off and throwing them away, de Mestral was curious about why they clung so tightly.",
+          "He placed a burr under a microscope and discovered that its surface was covered in tiny hooks. These hooks caught easily on anything looped or curved, such as the fibers of wool or the hair of an animal. De Mestral wondered whether this natural design could be copied to create a new kind of fastener: one strip covered in hooks, and a second strip covered in soft loops.",
+          "Turning the idea into a working product took nearly a decade. De Mestral eventually found that nylon, when sewn under infrared light, formed tiny hooks similar to the ones on the burr. He combined the words velours and crochet, French for \"velvet\" and \"hook,\" to name his invention Velcro. At first, clothing designers were unconvinced; they considered the rough, industrial-looking strips too unattractive for fashionable garments.",
+          "Velcro's reputation changed permanently in the 1960s, when NASA began using it to secure loose tools and equipment for astronauts working in zero gravity. Once people learned that the fastener was reliable enough for space missions, everyday manufacturers started using it in shoes, jackets, and medical equipment. Today, the humble burr that irritated one curious walker is fastened to millions of products around the world.",
+        ],
+        questions: [
+          { q: "1. What is the main purpose of the passage?", opts: ["To describe how a chance observation in nature led to a widely used invention.", "To explain why nylon is generally stronger than wool or cotton.", "To argue that NASA was responsible for originally inventing Velcro.", "To criticize fashion designers for rejecting useful new materials too quickly."], ans: 0 },
+          { q: "2. According to the passage, what first caught de Mestral's attention?", opts: ["A suggestion from a scientist studying plant hooks.", "Burrs that had clung tightly to his socks and his dog's fur.", "A torn strip of nylon fabric he found on his walk.", "A magazine article describing natural fasteners."], ans: 1 },
+          { q: "3. In paragraph 4, the word reputation most nearly means:", opts: ["the physical strength of a material", "the legal ownership of an invention", "how something is generally regarded by others", "the total cost of producing something"], ans: 2 },
+          { q: "4. What can be inferred about clothing designers' initial reaction to Velcro?", opts: ["They worried that it would not function reliably without gravity.", "They immediately recognized it as a revolutionary new fabric and rushed to use it.", "They refused to consider it because it had not yet been given a name.", "They doubted that its rough, industrial appearance would appeal to consumers."], ans: 3 },
+          { q: "5. Why does the author mention NASA in the final paragraph?", opts: ["To show how the invention gained wider acceptance after a high-profile use.", "To explain why nylon forms hooks when exposed to infrared light.", "To argue that space technology always outperforms fashion technology.", "To prove that Velcro was originally designed for astronauts, not hikers."], ans: 0 },
+        ],
+      },
+      {
+        title: "Passage 2: The Repair Café Movement",
+        level: "B1+ — community notice / article / interview set",
+        sections: [
+          {
+            label: "Section A: Community Notice — Riverside Repair Café",
+            paragraphs: [
+              "Got a broken toaster, a lamp that won't switch on, or a jacket with a torn zipper? Bring it to the Riverside Repair Café, held on the first Saturday of every month at the community center. Volunteer fixers with backgrounds in electronics, sewing, and small appliances will work with you, free of charge, to diagnose and repair your item. We cannot guarantee every repair will succeed, and we do not fix large appliances such as refrigerators. Drop-ins are welcome, but arriving before 10:00 AM means a shorter wait.",
+            ],
+          },
+          {
+            label: "Section B: Why We're Learning to Fix Things Again",
+            paragraphs: [
+              "For decades, replacing a broken item was usually cheaper and easier than repairing it, and many people simply never learned basic repair skills. Repair cafés, first started in the Netherlands in 2009, are quietly reversing that habit. At these free, volunteer-run events, visitors sit beside an experienced fixer and work on the repair together, rather than simply dropping the item off. Organizers say this hands-on approach matters: someone who has watched a volunteer replace a fuse is far more likely to attempt a similar fix alone next time. The environmental argument is equally strong. Electronic waste is one of the fastest-growing categories of rubbish worldwide, and a huge proportion of discarded appliances have only one small, inexpensive part that has failed. Beyond the practical benefits, many attendees mention an unexpected one: the events have become social gatherings where neighbors who might never otherwise meet strike up conversations while waiting for their turn.",
+            ],
+          },
+          {
+            label: "Section C: Interview — A Second Life for Grandma's Radio",
+            paragraphs: [
+              "Daniela Ruiz brought her grandmother's old radio to the Riverside Repair Café last month, expecting to be told it was beyond saving. \"It had been sitting silent in a closet for six years,\" she said. \"I assumed the parts probably weren't even made anymore.\" A volunteer named Peter spent nearly an hour with her, opening the back panel and testing the wiring together. \"He didn't just fix it for me,\" Daniela explained. \"He showed me exactly which wire had come loose and let me reconnect it myself.\" When the radio finally crackled back to life, Daniela admits she felt more proud than if she had simply bought a new one. \"Now I actually know how the inside of a radio works,\" she laughed. \"Peter told me that if it ever happens again, I probably won't need him.\" She has already recommended the event to three coworkers whose small appliances have been gathering dust at home.",
+            ],
+          },
+        ],
+        questions: [
+          { q: "1. (Section A) What is the main purpose of the notice?", opts: ["To recruit trained electricians for full-time community center jobs.", "To announce that large appliance repairs are now offered for a fee.", "To sell secondhand appliances that have already been repaired.", "To invite residents to bring broken items for free help fixing them."], ans: 3 },
+          { q: "2. (Section A) According to Section A, what is NOT something the event can help with?", opts: ["A jacket with a broken zipper.", "A large kitchen refrigerator.", "A lamp that will not turn on.", "A toaster that stopped working."], ans: 1 },
+          { q: "3. (Section B) What is the main idea of Section B?", opts: ["Modern appliances are built to be impossible for volunteers to repair.", "Replacing broken items is always more affordable than fixing them.", "Repair cafés teach practical skills while also reducing waste and building community.", "The Netherlands banned the sale of new electronics in 2009."], ans: 2 },
+          { q: "4. (Section B) In paragraph 1, the phrase hands-on approach most nearly means:", opts: ["a method involving direct, active participation", "a strict set of safety regulations", "a system that relies on paid experts", "a slow and overly cautious process"], ans: 0 },
+          { q: "5. (Section B) According to Section B, why is electronic waste mentioned?", opts: ["To prove that repair cafés are more popular than recycling centers.", "To explain why the Netherlands stopped producing new appliances.", "To show that most broken devices only need one small, cheap part replaced.", "To argue that all electronics should be recycled instead of repaired."], ans: 2 },
+          { q: "6. (Section C) What is the main purpose of Section C?", opts: ["To advertise discounted radios sold at the community center.", "To share how a volunteer helped a visitor fix and understand an old radio.", "To criticize Daniela for waiting six years to repair her radio.", "To explain the technical history of how radios were manufactured."], ans: 1 },
+          { q: "7. (Section C) Why did Daniela originally think the radio could not be saved?", opts: ["She had lost the instructions for how it worked.", "A volunteer told her the parts were too expensive.", "The community center had already tried and failed to fix it.", "It had been unused for six years and she assumed the parts no longer existed."], ans: 3 },
+          { q: "8. (Section C) According to Section C, what did Peter do while helping Daniela?", opts: ["He told her the radio was too old to be worth repairing.", "He replaced the radio with a newer model.", "He tested the wiring with her and let her reconnect it herself.", "He fixed the radio quickly without explaining any steps."], ans: 2 },
+          { q: "9. (Cross-Text) How does Daniela's experience in Section C reflect the ideas in Section B?", opts: ["Her hands-on repair experience mirrors the skill-building approach Section B describes.", "It shows that repair cafés rarely succeed with older electronic items.", "It proves that most visitors prefer to buy new items instead of repairing old ones.", "It shows that volunteers usually complete repairs without any visitor involvement."], ans: 0 },
+          { q: "10. (Cross-Text) Based on the three sections, what will most likely happen if Daniela's radio breaks again?", opts: ["She will need to buy a completely new radio.", "She will likely attempt the repair herself before asking for help.", "She will be charged a fee for a second repair.", "She will bring it to a large appliance repair shop instead."], ans: 1 },
+        ],
+      },
+    ],
+  },
+  22: {
+    title: "MET READING PRACTICE - B1+ TEST 2",
+    level: "B1+",
+    timeLimitSeconds: 2700,
+    parts: [
+      {
+        title: "Passage 1: The Master of Disguise",
+        level: "B1+ — science / animal behavior",
+        text: [
+          "Few creatures in the ocean are as strange or as clever as the octopus. With no bones and a body that can squeeze through any gap wider than its beak, the octopus already seems built for escape. But its most remarkable defense is not its flexibility; it is its extraordinary ability to change both the color and the texture of its skin in less than a second.",
+          "Beneath an octopus's skin are thousands of tiny sacs of pigment called chromatophores. By expanding or contracting these sacs, the animal can shift instantly from mottled brown to bright white, or from smooth grey to a spiky, coral-like texture. Scientists were long puzzled by how an animal widely believed to be colorblind could match its surroundings so precisely. Recent research suggests that the octopus may actually be able to sense color through light-sensitive cells scattered across its skin, effectively allowing it to \"see\" with its entire body.",
+          "This disguise is not used only for hiding. Some species mimic the appearance and movement of far more dangerous animals, such as venomous sea snakes or lionfish, to frighten off predators without a single physical confrontation. Others use dramatic color changes to communicate mood or intention to rival octopuses, flashing dark bands during aggressive encounters and pale, calm tones when retreating.",
+          "What makes this behavior even more astonishing is that octopuses achieve it without any guidance from other members of their species; most live entirely alone and never observe another octopus performing the trick. Each individual appears to arrive at this sophisticated skill through instinct alone, a fact that continues to surprise researchers who study animal intelligence.",
+        ],
+        questions: [
+          { q: "1. What is the main purpose of the passage?", opts: ["To compare the intelligence of octopuses with that of dolphins.", "To argue that octopuses are the most dangerous predators in the ocean.", "To describe the process by which young octopuses learn from their parents.", "To explain how octopuses use rapid color and texture changes for defense and communication."], ans: 3 },
+          { q: "2. According to the passage, how do chromatophores allow an octopus to change appearance?", opts: ["By releasing a chemical that stains the surrounding water.", "By expanding or contracting tiny sacs of pigment in the skin.", "By absorbing colored light from nearby coral reefs.", "By shedding an outer layer of skin several times a day."], ans: 1 },
+          { q: "3. In paragraph 3, the word mimic most nearly means:", opts: ["to imitate the appearance of something else", "to hide completely underneath sand", "to physically attack a rival animal", "to communicate using loud sounds"], ans: 0 },
+          { q: "4. What can be inferred about how octopuses develop their disguise abilities?", opts: ["They can only perform the trick after years of practice in captivity.", "They are taught the skill by their mothers before leaving the nest.", "They gradually lose the ability once they reach full adulthood.", "They appear to develop the ability instinctively, without observing others."], ans: 3 },
+          { q: "5. Why does the author mention lionfish and sea snakes in paragraph 3?", opts: ["To explain why octopuses are unable to survive near coral reefs.", "To argue that lionfish and octopuses compete for the same food sources.", "To show that octopuses sometimes imitate more threatening creatures to deter predators.", "To give examples of dangerous animals octopuses avoid at all costs."], ans: 2 },
+        ],
+      },
+      {
+        title: "Passage 2: A New Way to Practice a Language",
+        level: "B1+ — flyer / article / interview set",
+        sections: [
+          {
+            label: "Section A: Flyer — Tongue Twisters Conversation Café",
+            paragraphs: [
+              "Tired of language apps that never quite prepare you for a real conversation? Join Tongue Twisters, a free weekly meetup at Blue Leaf Café every Wednesday from 6:30 to 8:00 PM. No teachers, no lessons, and no homework — just small tables organized by language, where you sit and talk with native and fluent speakers over coffee. Currently we host tables for Spanish, French, and Portuguese, and rotate to a new table every 20 minutes so you get to meet different people. Just show up; there's no need to register in advance.",
+            ],
+          },
+          {
+            label: "Section B: The Missing Piece in Language Learning",
+            paragraphs: [
+              "Millions of people study a new language using apps or textbooks, yet many still freeze up the first time they try to use it with a real person. Linguists call this the gap between passive knowledge, recognizing vocabulary and grammar rules on a screen, and active fluency, producing the language quickly and naturally under the pressure of a live conversation. Apps are excellent at building vocabulary and reinforcing grammar through repetition, but they rarely replicate the unpredictability of a genuine exchange: the interruptions, the unexpected questions, the need to think on your feet. In-person conversation groups fill precisely this gap. Because there is no correct answer to memorize, participants are forced to rely on whatever vocabulary they already have, which research suggests strengthens retention far more effectively than passive review. Somewhat counterintuitively, many language teachers now recommend attending conversation groups before a learner feels \"ready,\" arguing that the discomfort of early mistakes accelerates progress rather than hindering it.",
+            ],
+          },
+          {
+            label: "Section C: Interview — Finding Her Voice in French",
+            paragraphs: [
+              "Priya Nair had used a language app daily for eight months before she worked up the courage to attend her first Tongue Twisters session. \"On the app, I had a huge streak and I thought my French was actually pretty good,\" she said. \"Then I sat down at the French table and completely blanked. Someone asked me a simple question about my weekend, and I couldn't form a single sentence.\" Rather than giving up, Priya kept returning every week. \"The people at the table were incredibly patient. Nobody corrected every mistake; they just kept the conversation moving, which somehow made it easier to relax.\" After three months of weekly visits, Priya noticed a shift she hadn't expected from the app alone. \"I stopped translating in my head first. The words just started coming out.\" She now attends less for the practice, she says, and more because several people from the group have become close friends who occasionally continue their conversations in French outside the café entirely.",
+            ],
+          },
+        ],
+        questions: [
+          { q: "1. (Section A) What is the main purpose of the flyer?", opts: ["To advertise a paid course that teaches grammar rules in small groups.", "To announce that the café is now offering a new food menu.", "To recruit certified teachers to lead new language classes.", "To invite people to a free, informal event for practicing conversation."], ans: 3 },
+          { q: "2. (Section A) According to Section A, how often do participants switch tables?", opts: ["Every 20 minutes.", "Once per session.", "Every 30 minutes.", "Only when they choose to."], ans: 0 },
+          { q: "3. (Section B) What is the main idea of Section B?", opts: ["Language apps are more effective than in-person conversation practice.", "In-person conversation practice addresses a gap that app-based study often leaves.", "Most language learners eventually give up before reaching fluency.", "Grammar rules are unnecessary for anyone learning to speak a new language."], ans: 1 },
+          { q: "4. (Section B) In paragraph 1, the word retention most nearly means:", opts: ["the speed at which someone speaks", "the accent used while pronouncing words", "the ability to keep information in memory", "the cost of attending a class"], ans: 2 },
+          { q: "5. (Section B) According to Section B, why do some teachers recommend attending conversation groups before feeling \"ready\"?", opts: ["Because apps eventually stop working without a paid subscription.", "Because the discomfort of early mistakes tends to speed up progress.", "Because conversation groups are far cheaper than private lessons.", "Because native speakers refuse to help learners who already sound fluent."], ans: 1 },
+          { q: "6. (Section C) What is the main purpose of Section C?", opts: ["To argue that only certified teachers should lead conversation practice.", "To explain the technical design of a popular language-learning app.", "To share how in-person practice changed one learner's confidence in French.", "To criticize language apps for being a complete waste of time."], ans: 2 },
+          { q: "7. (Section C) What happened the first time Priya sat at the French table?", opts: ["She was corrected so often that she stopped attending.", "She impressed everyone with fluent, natural French.", "She refused to speak and left the café early.", "She was unable to answer a simple question about her weekend."], ans: 3 },
+          { q: "8. (Section C) According to Priya, what changed after three months of weekly visits?", opts: ["She stopped translating in her head before speaking.", "She began correcting other learners' mistakes at the table.", "She started attending a different table every week.", "She switched entirely to using only the app again."], ans: 0 },
+          { q: "9. (Cross-Text) How does Priya's experience in Section C support the claims made in Section B?", opts: ["It shows that apps alone were sufficient to prepare her for real conversation.", "It shows that most learners give up after their first difficult conversation.", "It illustrates the gap between passive app knowledge and active spoken fluency described in Section B.", "It proves that grammar rules are more important than vocabulary."], ans: 2 },
+          { q: "10. (Cross-Text) Based on the three sections, why does Priya likely keep returning to Tongue Twisters now?", opts: ["She needs the free coffee offered at Blue Leaf Café.", "She is being paid to help recruit new members.", "She is required to attend as part of a paid course.", "She values the friendships she has formed there, not only the practice."], ans: 3 },
+        ],
+      },
+    ],
+  },
+  23: {
+    title: "MET READING PRACTICE - B1+ TEST 3",
+    level: "B1+",
+    timeLimitSeconds: 2700,
+    parts: [
+      {
+        title: "Passage 1: The Power of Belief",
+        level: "B1+ — psychology / science",
+        text: [
+          "In the late 1700s, a doctor could offer a patient almost any treatment, no matter how strange, and many patients genuinely improved. Some historians argue this was rarely because the treatments themselves worked; instead, patients recovered partly because they believed they would. Today, this phenomenon has a name: the placebo effect, and modern medicine takes it far more seriously than it once did.",
+          "A placebo is a substance with no active medical ingredient, often a simple sugar pill, given to a patient who believes it is real medicine. Remarkably, in clinical trials, patients given placebos frequently report reduced pain, improved mood, or fewer symptoms, even though they received no actual drug. Researchers believe the brain, when convinced that relief is coming, can trigger real chemical changes, including the release of natural painkillers.",
+          "The effect is not simply \"imaginary.\" Brain scans of patients given placebos show measurable activity in regions associated with pain relief, nearly identical to the activity seen after real medication. Interestingly, the strength of the placebo effect can depend on presentation: injections tend to produce a stronger placebo response than pills, and a larger, more expensive-looking pill often outperforms a smaller, plain one, even though neither contains any medicine at all.",
+          "This has created an unusual ethical puzzle for doctors. Because deliberately deceiving a patient is considered unacceptable, researchers have begun testing \"open-label\" placebos, treatments where the patient is told honestly that the pill contains no medicine. Surprisingly, some patients still experience genuine relief, suggesting that the ritual of taking a treatment, not just the belief in secret ingredients, may itself hold real therapeutic value.",
+        ],
+        questions: [
+          { q: "1. What is the main purpose of the passage?", opts: ["To explain how a patient's expectations can produce real physical effects.", "To argue that all modern medicine relies entirely on deception.", "To prove that sugar pills are more effective than prescription drugs.", "To describe the history of medicine in the eighteenth century in detail."], ans: 0 },
+          { q: "2. According to the passage, what is a placebo?", opts: ["A drug that has been proven to be more effective than average.", "A substance with no active medical ingredient given as if it were real treatment.", "A treatment used only during brain scan experiments.", "An injection that always outperforms a pill in clinical trials."], ans: 1 },
+          { q: "3. In paragraph 3, the word measurable most nearly means:", opts: ["completely invisible to scientific instruments", "able to be observed and recorded with data", "imagined rather than physically real", "identical in every single patient tested"], ans: 1 },
+          { q: "4. What can be inferred from the results of \"open-label\" placebo studies?", opts: ["The act of taking a treatment may provide some benefit beyond secret ingredients.", "Injections no longer produce any placebo response once patients are informed.", "Patients only feel better when they are unaware they received a placebo.", "Doctors have stopped using placebos in modern research entirely."], ans: 0 },
+          { q: "5. Why does the author mention that injections and larger pills produce a stronger effect?", opts: ["To argue that injections should always replace pills in hospitals.", "To prove that expensive medicine is always more effective than cheap medicine.", "To explain why brain scans cannot detect the placebo response.", "To show that presentation, not just belief alone, can influence the effect's strength."], ans: 3 },
+        ],
+      },
+      {
+        title: "Passage 2: Growing New Talent from Within",
+        level: "B1+ — company email / article / interview set",
+        sections: [
+          {
+            label: "Section A: Company Email — Launching Our Mentorship Circle",
+            paragraphs: [
+              "To all staff: We are launching Mentorship Circle, a program pairing employees with fewer than two years of experience with a senior colleague from a different department. Pairs will meet for one hour every two weeks over the next six months, focusing on career goals rather than daily task supervision. Mentors will not be responsible for evaluating their mentee's performance reviews. Interested employees, both potential mentors and mentees, should complete the short interest form by Friday. We aim to announce the first round of pairings within two weeks.",
+            ],
+          },
+          {
+            label: "Section B: Why Mentorship Outperforms Training Alone",
+            paragraphs: [
+              "Formal training sessions are useful for teaching specific skills, but they rarely address the quieter challenges that shape a new employee's early career: how to navigate office politics, when to speak up in a meeting, or how to recover gracefully from a visible mistake. Structured mentorship programs are increasingly seen as the missing piece. Unlike a manager, who typically evaluates performance and assigns daily work, a mentor from outside the mentee's direct team can offer more candid advice without the mentee fearing it will affect their next review. Companies that run formal mentorship programs report noticeably lower turnover among early-career employees, likely because those employees feel genuinely supported rather than simply supervised. The benefits are not one-directional either; many senior employees report that mentoring sharpens their own communication skills and reconnects them with challenges they had long forgotten, since explaining a concept clearly to someone new often requires far more precision than simply performing the task oneself.",
+            ],
+          },
+          {
+            label: "Section C: Interview — Six Months In",
+            paragraphs: [
+              "Jordan Alvarez joined the accounting team eighteen months ago and was paired with Priya Okafor, a mentor from the marketing department, through Mentorship Circle. \"I almost didn't sign up,\" Jordan admitted. \"I assumed a mentor from a completely different department wouldn't understand my day-to-day work, but that turned out to be exactly why it helped.\" Because Priya wasn't Jordan's manager, he found it far easier to admit when he felt overwhelmed. \"I told her about a mistake I made in a client meeting that I never would have mentioned to my own supervisor,\" he said. \"She didn't judge me; she just walked me through how she would have handled it.\" Priya, for her part, says the arrangement has changed how she manages her own team. \"Listening to Jordan's frustrations reminded me how confusing our internal systems look to someone new. I've since rewritten our onboarding guide because of conversations we had.\" Jordan now mentors a newer hire himself, calling it \"the part of my job I look forward to most.\"",
+            ],
+          },
+        ],
+        questions: [
+          { q: "1. (Section A) What is the main purpose of the email?", opts: ["To announce mandatory performance reviews for all new employees.", "To inform staff that mentors will now evaluate their mentees' salaries.", "To introduce a new program pairing junior and senior employees for career guidance.", "To cancel all existing training sessions for early-career staff."], ans: 2 },
+          { q: "2. (Section A) According to Section A, how often will mentor pairs meet?", opts: ["Only once, at the start of the program.", "Every day for the first month.", "Once a week for one year.", "Once every two weeks for six months."], ans: 3 },
+          { q: "3. (Section B) What is the main idea of Section B?", opts: ["Mentorship addresses challenges that formal training sessions often overlook.", "Managers make the most effective mentors because they assign daily tasks.", "Mentorship programs mainly benefit senior employees, not newer ones.", "Formal training is more valuable than any mentorship program could be."], ans: 0 },
+          { q: "4. (Section B) In paragraph 1, the word candid most nearly means:", opts: ["financially motivated", "purposefully vague", "honest and direct", "extremely formal"], ans: 2 },
+          { q: "5. (Section B) According to Section B, why might mentoring benefit senior employees too?", opts: ["It reduces the number of meetings senior employees must attend.", "Explaining concepts clearly can sharpen their own communication skills.", "It usually results in an automatic promotion for the mentor.", "It removes their responsibility for evaluating performance reviews."], ans: 1 },
+          { q: "6. (Section C) What is the main purpose of Section C?", opts: ["To criticize Jordan for making a mistake in front of a client.", "To argue that mentors should always come from the mentee's own department.", "To share how a mentorship pairing benefited both the mentor and the mentee.", "To explain the technical steps of the accounting department's onboarding process."], ans: 2 },
+          { q: "7. (Section C) Why did Jordan almost not join the program?", opts: ["He did not have enough free time to attend meetings.", "He was told mentors would evaluate his performance reviews.", "He preferred learning only through formal training sessions.", "He believed a mentor from a different department would not understand his work."], ans: 3 },
+          { q: "8. (Section C) According to Section C, what did Priya do after learning about Jordan's frustrations?", opts: ["She removed Jordan from the mentorship program.", "She rewrote the department's onboarding guide.", "She reported the issue to Jordan's supervisor.", "She asked to be paired with a different mentee."], ans: 1 },
+          { q: "9. (Cross-Text) How does Jordan and Priya's experience in Section C support the claims made in Section B?", opts: ["It shows that mentors from outside the mentee's team can offer more candid advice, as Section B describes.", "It proves that only managers are capable of giving useful career advice.", "It shows that mentorship programs rarely change how senior employees manage their teams.", "It demonstrates that mentees prefer formal training over one-on-one conversations."], ans: 0 },
+          { q: "10. (Cross-Text) Based on the three sections, what will Jordan most likely do next, given his role as described in Section C?", opts: ["Stop participating in Mentorship Circle entirely.", "Continue mentoring newer hires, as he already does.", "Ask to switch to a mentor from his own department.", "Become Priya's manager in the marketing department."], ans: 1 },
+        ],
+      },
+    ],
+  },
+  24: {
+    title: "MET READING PRACTICE - B1+ TEST 4",
+    level: "B1+",
+    timeLimitSeconds: 2700,
+    parts: [
+      {
+        title: "Passage 1: Garrett Morgan's Warning",
+        level: "B1+ — history / invention story",
+        text: [
+          "By the early 1900s, American streets had become genuinely dangerous. Horse-drawn carriages, bicycles, streetcars, and the newly popular automobile all shared the same intersections with no consistent system to organize them. Collisions were common, and in Cleveland, Ohio, one businessman decided he had witnessed enough of them.",
+          "Garrett Morgan, the son of former slaves, had already built a reputation as a prolific inventor, having patented a improved sewing machine and a chemical hair-straightening product. After personally witnessing a serious accident at a chaotic intersection, Morgan turned his attention to traffic safety. Existing traffic signals at the time used only two positions, stop and go, which gave drivers no warning before the signal suddenly changed, often causing vehicles to collide in the middle of the intersection.",
+          "In 1923, Morgan patented a three-position traffic signal. His design added a crucial middle position, roughly equivalent to today's yellow light, which warned drivers that the signal was about to change and gave them time to slow down safely before stopping. The signal was also T-shaped and mechanically operated by hand until it could be automated, and it could be positioned so that all directions of traffic stopped briefly, allowing pedestrians to cross safely.",
+          "Morgan later sold the rights to his invention to General Electric for a substantial sum, and although automated electric signals eventually replaced his mechanical model, the three-position concept, stop, caution, and go, remains essentially unchanged in traffic lights around the world today. Morgan is remembered less for inventing the very first traffic signal, since simpler versions already existed, and more for solving the exact flaw that had been causing so many of the accidents he had personally witnessed.",
+        ],
+        questions: [
+          { q: "1. What is the main purpose of the passage?", opts: ["To provide a complete biography of every invention Garrett Morgan created.", "To argue that automobiles should have been banned from city streets entirely.", "To explain how General Electric invented the first automated traffic light.", "To describe how Morgan identified and solved a specific flaw in earlier traffic signals."], ans: 3 },
+          { q: "2. According to the passage, what problem did existing two-position signals cause?", opts: ["They gave drivers no warning before suddenly changing, causing collisions.", "They were too expensive for most cities to install.", "They could only be used at intersections without pedestrians.", "They required a full-time operator standing at every intersection."], ans: 0 },
+          { q: "3. In paragraph 2, the word prolific most nearly means:", opts: ["financially unsuccessful despite effort", "extremely cautious and slow to act", "producing a large number of works or inventions", "known only within a small local area"], ans: 2 },
+          { q: "4. What can be inferred about Morgan's contribution to traffic signals?", opts: ["He personally built and installed automated signals across the country.", "His main achievement was adding a warning position that earlier signals lacked.", "He invented the concept of a traffic signal for the very first time in history.", "His design was rejected by General Electric and never used commercially."], ans: 1 },
+          { q: "5. Why does the author mention that Morgan sold the rights to General Electric?", opts: ["To show that Morgan's invention failed commercially before being improved.", "To argue that Morgan never received proper credit for his invention.", "To prove that General Electric invented the original three-position concept.", "To explain why automated electric signals eventually replaced his original mechanical design."], ans: 3 },
+        ],
+      },
+      {
+        title: "Passage 2: Dinner Where the Food Was Grown",
+        level: "B1+ — event notice / article / interview set",
+        sections: [
+          {
+            label: "Section A: Event Notice — Harvest Table Pop-Up Dinner",
+            paragraphs: [
+              "Harvest Table returns this Saturday for a single evening only. Held directly in the fields of Green Hollow Farm, this pop-up dinner features a five-course meal prepared using ingredients harvested that same morning. Seating is limited to 40 guests at one long communal table, and the menu changes weekly depending on what is ready to pick. Tickets are $85 per person, which includes the meal and a short farm tour before sunset; drinks are sold separately. Because seating is outdoors, the event will be postponed to the following Saturday in case of heavy rain.",
+            ],
+          },
+          {
+            label: "Section B: The Short Distance from Soil to Plate",
+            paragraphs: [
+              "Farm-to-table dining, in which restaurants source ingredients directly from nearby farms rather than through large distributors, has moved from a niche trend to a mainstream expectation among many diners over the past decade. Proponents argue the appeal goes beyond flavor, though produce picked hours rather than days before cooking genuinely does taste noticeably fresher. Because ingredients travel a far shorter distance, farm-to-table dining also tends to leave a smaller carbon footprint than meals built around ingredients flown in from other continents. Small, local farms benefit financially as well, since selling directly to a restaurant or event typically pays significantly more than selling the same crop wholesale to a large distributor. Critics, however, point out a genuine limitation: because meals depend entirely on what happens to be ready that week, farm-to-table restaurants and pop-up dinners cannot guarantee a fixed, predictable menu, which makes the format difficult to scale into a large, consistent business.",
+            ],
+          },
+          {
+            label: "Section C: Interview — A Chef Who Cooks Without a Menu",
+            paragraphs: [
+              "Chef Élodie Fontaine has run pop-up dinners at Green Hollow Farm for three growing seasons and insists she still doesn't know what she's cooking until the morning of each event. \"I walk the fields at sunrise with the farmer, and whatever looks best that day becomes dinner,\" she explained. \"Some weeks it's tomatoes and basil; other weeks a frost ruins half the crop and I have to redesign the entire menu in an hour.\" Élodie admits this unpredictability terrified her at first, coming from a background in traditional restaurant kitchens where menus are printed weeks in advance. \"In a normal kitchen, surprises are a disaster. Here, they're the entire point.\" Guests, she says, seem to sense the difference immediately. \"When people realize the beans on their plate were still in the ground four hours earlier, they eat slower. They ask questions about the farm instead of just the recipe.\" Despite the extra stress, Élodie says she has no interest in returning to a fixed menu. \"I finally feel like I'm cooking with the season instead of just cooking on a schedule.\"",
+            ],
+          },
+        ],
+        questions: [
+          { q: "1. (Section A) What is the main purpose of the notice?", opts: ["To recruit new farmers to grow vegetables for a restaurant chain.", "To announce that Green Hollow Farm is permanently closing to visitors.", "To advertise a one-night outdoor dinner featuring same-day harvested food.", "To offer free farm tours with no meal included."], ans: 2 },
+          { q: "2. (Section A) According to Section A, what does the $85 ticket include?", opts: ["The meal and a short farm tour, but not drinks.", "Transportation to and from the farm.", "The meal only, with the farm tour sold separately.", "Drinks and the farm tour, but not the meal."], ans: 0 },
+          { q: "3. (Section B) What is the main idea of Section B?", opts: ["Large distributors always provide fresher produce than local farms.", "Farm-to-table dining offers real benefits but also has a genuine scaling limitation.", "Wholesale prices are always higher than prices paid directly by restaurants.", "Farm-to-table restaurants have completely replaced traditional restaurants."], ans: 1 },
+          { q: "4. (Section B) In paragraph 1, the phrase carbon footprint most nearly means:", opts: ["the number of guests seated at a dinner", "the physical size of a restaurant's kitchen", "the total weight of ingredients used in a meal", "the amount of environmental impact caused by an activity"], ans: 3 },
+          { q: "5. (Section B) According to Section B, why is a fixed, predictable menu difficult for this format?", opts: ["Because restaurants are legally required to change menus monthly.", "Because guests always request a different menu each time they visit.", "Because the menu depends entirely on what is ready to harvest that week.", "Because chefs refuse to cook the same dish twice."], ans: 2 },
+          { q: "6. (Section C) What is the main purpose of Section C?", opts: ["To share how a chef adapted to cooking without a fixed menu.", "To explain the exact recipe used at a recent pop-up dinner.", "To argue that frost damage makes farm-to-table dining impossible.", "To criticize traditional restaurant kitchens for being too predictable."], ans: 0 },
+          { q: "7. (Section C) According to Élodie, when does she decide what to cook?", opts: ["Weeks in advance, just like in a traditional restaurant.", "The morning of each event, after walking the fields.", "The night before, based on customer requests.", "At the very end of the growing season."], ans: 1 },
+          { q: "8. (Section C) How did Élodie initially feel about the unpredictability of the menu?", opts: ["She found it terrifying, coming from a background of fixed menus.", "She felt completely unaffected, since she always cooked this way.", "She believed guests would never notice the difference.", "She refused to continue after her first pop-up dinner."], ans: 0 },
+          { q: "9. (Cross-Text) How does Élodie's approach in Section C reflect the ideas in Section B?", opts: ["It proves that frost never actually affects farm-to-table restaurants.", "It shows that farm-to-table cooking guarantees a fixed, predictable menu.", "It shows that most chefs prefer working with large distributors instead.", "It illustrates the very unpredictability Section B identifies as the format's key limitation."], ans: 3 },
+          { q: "10. (Cross-Text) Based on the three sections, if a guest attended Harvest Table the week of a bad frost, what would most likely happen?", opts: ["The event would be canceled permanently.", "They would receive a full refund with no meal served.", "They would eat a menu redesigned around whatever crops survived.", "They would be served the exact same menu as the previous week."], ans: 2 },
+        ],
+      },
+    ],
+  },
+  25: {
+    title: "MET READING PRACTICE - B1+ TEST 5",
+    level: "B1+",
+    timeLimitSeconds: 2700,
+    parts: [
+      {
+        title: "Passage 1: Light From the Deep",
+        level: "B1+ — science / nature",
+        text: [
+          "Sunlight disappears almost entirely by the time seawater reaches a depth of about a thousand meters, plunging most of the ocean into permanent darkness. Yet this region, sometimes called the midnight zone, is far from empty. Scientists estimate that the majority of animals living there produce their own light through a chemical reaction known as bioluminescence, making it one of the most common traits in the entire ocean, even though it remains rare on land.",
+          "Bioluminescence occurs when a molecule called luciferin reacts with oxygen inside an organism's body, releasing energy as light rather than heat. Unlike a light bulb, which wastes most of its energy as warmth, this reaction is remarkably efficient, converting nearly all of the energy directly into visible light. Different species have evolved wildly different uses for this ability, and the same glow that helps one creature survive can just as easily doom another.",
+          "The anglerfish, perhaps the best-known example, dangles a glowing lure above its head to attract curious prey close enough to swallow. Other species use light defensively rather than as a trap: certain squid release a glowing cloud instead of ordinary ink, confusing predators long enough to escape into the darkness. Some small fish take a more surprising approach, using light on their undersides that matches the faint glow of the surface far above, effectively erasing their own silhouette from a predator hunting below them.",
+          "Researchers continue to be surprised by how many separate purposes this single ability serves, since bioluminescence appears to have evolved independently dozens of times across completely unrelated species, rather than spreading from one common ancestor. For a trait this costly to produce, its usefulness across so many different survival strategies helps explain why it remains so widespread in a part of the ocean that otherwise offers no light at all.",
+        ],
+        questions: [
+          { q: "1. What is the main purpose of the passage?", opts: ["To explain how bioluminescence works and the varied purposes it serves.", "To argue that the midnight zone contains almost no living creatures.", "To describe how light bulbs were originally inspired by ocean animals.", "To prove that all bioluminescent species evolved from one common ancestor."], ans: 0 },
+          { q: "2. According to the passage, how does bioluminescence produce light?", opts: ["Through friction created when the animal moves quickly through water.", "Through a reaction between luciferin and oxygen inside the organism.", "Through a chemical borrowed from surface-dwelling plants.", "Through the absorption of faint sunlight that reaches deep water."], ans: 1 },
+          { q: "3. In paragraph 3, the word silhouette most nearly means:", opts: ["a chemical released to attract prey", "the internal organs of a small fish", "the outline or shape of a body seen against light", "a loud sound made underwater"], ans: 2 },
+          { q: "4. What can be inferred about why bioluminescence remains common in the ocean despite being costly to produce?", opts: ["It only benefits predators and offers no advantage to potential prey.", "It has almost entirely replaced the need for eyesight in deep-sea animals.", "It evolved from a single ancestor and simply never disappeared.", "It serves enough different survival purposes to be worth the energy cost."], ans: 3 },
+          { q: "5. Why does the author mention squid releasing a glowing cloud?", opts: ["To explain how anglerfish attract prey using a glowing lure.", "To give an example of light used for defense rather than hunting.", "To prove that glowing ink is more toxic than ordinary ink.", "To argue that squid are the only animals capable of producing light."], ans: 1 },
+        ],
+      },
+      {
+        title: "Passage 2: A Little Less Noise, A Little More Park",
+        level: "B1+ — city notice / article / interview set",
+        sections: [
+          {
+            label: "Section A: City Notice — Quiet Hours Pilot at Fairview Park",
+            paragraphs: [
+              "Starting next month, Fairview Park will pilot designated Quiet Hours from 7:00 to 9:00 AM daily in the eastern meadow section only. During this period, amplified music, motorized equipment, and group sports whistles will not be permitted in the meadow, though the rest of the park remains unaffected. The pilot, requested by nearby residents and health advocates, will run for four months before the city council reviews attendance data and decides whether to expand, adjust, or end the program. Signage will be posted at all meadow entrances beginning next week.",
+            ],
+          },
+          {
+            label: "Section B: The Case for Quieter Public Spaces",
+            paragraphs: [
+              "Urban noise, long dismissed as merely an annoyance, is increasingly recognized by public health researchers as a genuine environmental stressor with measurable effects on the body. Studies have linked chronic exposure to elevated background noise with higher stress hormone levels, disrupted sleep, and even increased risk of cardiovascular problems over time. Parks have traditionally been treated as an escape from this noise, yet many urban parks have grown louder in recent years as they host an expanding calendar of amplified events, group fitness classes, and organized sports. Advocates for designated quiet periods argue that a park serves multiple, sometimes competing purposes, active recreation for some visitors and restorative calm for others, and that reserving even a small portion of time or space for the latter does not meaningfully limit the former. Critics counter that quiet hours mainly benefit residents who already have flexible schedules, since early-morning restrictions may exclude commuters and shift workers who can only visit before work.",
+            ],
+          },
+          {
+            label: "Section C: Interview — A Regular at Sunrise",
+            paragraphs: [
+              "Harold Kim has walked his dog through the Fairview Park meadow at dawn nearly every day for eleven years and was one of the residents who petitioned the city for the pilot program. \"It used to be the one predictable quiet stretch of my day,\" he said. \"Over the last few years, a fitness group started running speaker-led classes right at sunrise, and honestly, it changed the whole feel of the morning.\" Harold is careful to clarify that he has nothing against the fitness group personally. \"I'm not trying to shut anyone out of the park. I just think there should be a couple of hours, in one small corner, where you can hear birds instead of a workout playlist.\" Not everyone in his building agrees; his neighbor, who works an early shift and joins the fitness classes before her commute, has told him the new rule will force her to find a new routine entirely. Harold says he understands her frustration but still believes the trade-off is worthwhile. \"There are seventeen other hours in the day for everything else,\" he said. \"I just wanted these two back.\"",
+            ],
+          },
+        ],
+        questions: [
+          { q: "1. (Section A) What is the main purpose of the notice?", opts: ["To close the eastern meadow to visitors for four months.", "To advertise a new amplified music event in the meadow.", "To introduce a limited trial restricting noise in one section of the park.", "To announce a permanent ban on all sports throughout Fairview Park."], ans: 2 },
+          { q: "2. (Section A) According to Section A, what happens after the four-month pilot?", opts: ["The eastern meadow will be permanently closed to the public.", "The rule will immediately expand to the entire park without review.", "The Quiet Hours will automatically become permanent citywide.", "The city council will review the data and decide on next steps."], ans: 3 },
+          { q: "3. (Section B) What is the main idea of Section B?", opts: ["Designated quiet periods respond to real health concerns but raise fairness questions.", "Urban noise is a minor annoyance with no real effect on physical health.", "All group fitness classes should be permanently banned from public parks.", "Parks have become quieter overall as cities have grown larger."], ans: 0 },
+          { q: "4. (Section B) In paragraph 1, the word chronic most nearly means:", opts: ["extremely loud and sudden", "occurring only once, briefly", "limited to nighttime hours only", "continuing over a long period of time"], ans: 3 },
+          { q: "5. (Section B) According to Section B, what concern do critics raise about quiet hours?", opts: ["They are more expensive for cities to enforce than noise fines.", "They mainly benefit residents with flexible schedules, potentially excluding shift workers.", "They increase the risk of cardiovascular problems for nearby residents.", "They make parks too quiet for any recreational activity at all."], ans: 1 },
+          { q: "6. (Section C) What is the main purpose of Section C?", opts: ["To share a long-time visitor's personal reasons for supporting the pilot.", "To explain the technical process for filing a noise complaint.", "To argue that dogs should be banned from the meadow entirely.", "To criticize fitness instructors for playing music too loudly."], ans: 0 },
+          { q: "7. (Section C) Why did Harold petition the city for the pilot program?", opts: ["He was injured by a piece of motorized equipment in the park.", "He wanted to start his own fitness class in the meadow.", "A fitness class changed the quiet atmosphere of his usual morning walk.", "He disliked dogs being allowed in the eastern meadow."], ans: 2 },
+          { q: "8. (Section C) According to Section C, how does Harold's neighbor feel about the new rule?", opts: ["She fully supports it and joins Harold on his morning walks.", "She has already stopped attending the fitness classes.", "She is unaffected, since she does not use the meadow at all.", "She is frustrated because it disrupts her pre-commute fitness routine."], ans: 3 },
+          { q: "9. (Cross-Text) How does Harold's account in Section C relate to the concerns raised in Section B?", opts: ["It proves that all park visitors support restricting noise in the morning.", "It shows that quiet hours have no real effect on anyone's daily routine.", "It gives a concrete example of both the benefit and the fairness trade-off Section B describes.", "It demonstrates that fitness classes should be banned throughout the entire park."], ans: 2 },
+          { q: "10. (Cross-Text) Based on the three sections, where in the park could the fitness group still hold speaker-led classes at sunrise?", opts: ["Anywhere outside the eastern meadow section.", "Only inside the eastern meadow, before 7:00 AM.", "Nowhere in the park, since the ban is citywide.", "Only if the city council cancels the pilot immediately."], ans: 0 },
+        ],
+      },
+    ],
+  },
+  26: {
+    title: "MET READING PRACTICE - B1+ TEST 6",
+    level: "B1+",
+    timeLimitSeconds: 2700,
+    parts: [
+      {
+        title: "Passage 1: Why We Dream to Remember",
+        level: "B1+ — science / psychology",
+        text: [
+          "For most of the twentieth century, sleep was treated by scientists as little more than a period of rest during which the brain simply switched off. That assumption has been almost completely overturned. Researchers now understand sleep as an active process during which the brain reorganizes and strengthens the information gathered throughout the day, a process known as memory consolidation.",
+          "During deep, non-dreaming sleep, the brain appears to replay patterns of activity recorded earlier while learning something new, essentially rehearsing the information without conscious awareness. Studies using brain imaging have found that these replayed patterns closely resemble the original activity recorded while a subject was awake and practicing a task, suggesting the brain is not passively storing memories but actively strengthening the specific neural connections involved.",
+          "Dreaming sleep appears to play a somewhat different role, one connected less to raw memorization and more to emotional processing and creative problem-solving. Several studies have found that participants who slept, and specifically dreamed, between learning a task and being retested performed noticeably better than participants who stayed awake for an equivalent period. Some researchers suspect that dreaming allows the brain to loosely connect unrelated pieces of information, which may explain why an unsolved problem occasionally seems to resolve itself after a full night's sleep.",
+          "None of this means more sleep automatically produces better memory in every case; consolidation appears to depend heavily on sleep quality and on which specific stage is disrupted. Nevertheless, the research has meaningfully changed practical advice around learning: students cramming through the night before an exam may retain considerably less than those who study a similar amount earlier and allow the brain uninterrupted time to consolidate it overnight.",
+        ],
+        questions: [
+          { q: "1. What is the main purpose of the passage?", opts: ["To argue that dreaming has no measurable effect on learning ability.", "To explain how sleep actively strengthens and reorganizes memory.", "To prove that sleep quality has no relationship to memory consolidation.", "To describe why students should never study the night before an exam."], ans: 1 },
+          { q: "2. According to the passage, what happens during deep, non-dreaming sleep?", opts: ["The brain forgets most information gathered during the previous day.", "The brain replays and strengthens patterns of activity from earlier learning.", "The brain only processes emotional experiences, not practical skills.", "The brain becomes completely inactive until the sleeper wakes up."], ans: 1 },
+          { q: "3. In paragraph 2, the word rehearsing most nearly means:", opts: ["practicing or repeating something to reinforce it", "permanently deleting unnecessary information", "performing a task for the very first time", "explaining a task out loud to another person"], ans: 0 },
+          { q: "4. What can be inferred about students who study a similar amount earlier and sleep normally, compared to those who cram overnight?", opts: ["They only benefit if they specifically avoid dreaming during the night.", "They will always score lower because they studied for less total time.", "They experience no difference in memory compared to students who cram.", "They are likely to retain more information due to uninterrupted consolidation."], ans: 3 },
+          { q: "5. Why does the author mention problems that \"seem to resolve themselves\" after sleep?", opts: ["To explain why brain imaging cannot detect activity during dreaming sleep.", "To prove that dreaming sleep is more important than deep, non-dreaming sleep.", "To suggest dreaming may help the brain loosely connect unrelated information.", "To argue that difficult problems should always be solved before sleeping."], ans: 2 },
+        ],
+      },
+      {
+        title: "Passage 2: Painting the Alley Back to Life",
+        level: "B1+ — call for volunteers / article / interview set",
+        sections: [
+          {
+            label: "Section A: Call for Volunteers — Maple Alley Mural Project",
+            paragraphs: [
+              "The Maple Alley Mural Project needs volunteer painters, no artistic experience required. Over three weekends this month, community members will transform the long, neglected wall behind the Maple Street shops into a mural designed by local art students. Materials, brushes, and simple training will be provided free of charge; volunteers only need to bring clothes they don't mind getting paint on. Sessions run from 9:00 AM to 1:00 PM on Saturdays. Anyone aged 14 and older is welcome, and volunteers under 18 must be accompanied by an adult for at least the first session.",
+            ],
+          },
+          {
+            label: "Section B: What a Wall Can Do for a Neighborhood",
+            paragraphs: [
+              "Community murals are often discussed as decoration, but urban researchers increasingly treat them as a measurable tool for neighborhood change. Studies tracking areas before and after mural installation have repeatedly found a drop in vandalism and minor property crime in the surrounding blocks, an effect researchers attribute partly to increased foot traffic and partly to what is sometimes called \"territorial reinforcement\": once a wall is visibly cared for by residents, it tends to stay that way, as would-be vandals are less likely to damage something so clearly maintained by the community. Beyond crime statistics, murals painted collaboratively rather than commissioned from a single outside artist appear to generate a stronger sense of local pride, since residents who participated in the painting develop a lasting connection to the finished piece that a purely decorative installation rarely produces. Local business owners near completed murals frequently report a modest but real increase in foot traffic, as murals have become a common destination for photographs shared on social media.",
+            ],
+          },
+          {
+            label: "Section C: Interview — Three Weekends with a Paintbrush",
+            paragraphs: [
+              "Teresa Ibarra had never painted anything larger than a bedroom wall before signing up for the Maple Alley project with her sixteen-year-old daughter. \"I mostly joined because my daughter dragged me along,\" she laughed. \"I assumed I'd be handed a small corner and told exactly what to do.\" Instead, she found herself working alongside strangers who quickly became familiar faces across the three weekends. \"By the second Saturday, I knew half the volunteers by name. We'd argue cheerfully about which shade of blue looked better, and somehow that became the best part of my week.\" Teresa says the alley itself has changed in ways she didn't expect. \"I used to avoid walking through there at night. Now I actually go out of my way to walk past it, just to see it.\" Her daughter, initially the more enthusiastic of the two, admits she's now slightly jealous that her mother talks about the mural more than she does. \"She's already asking the organizers when the next wall is,\" her daughter said, rolling her eyes with a smile.",
+            ],
+          },
+        ],
+        questions: [
+          { q: "1. (Section A) What is the main purpose of the call for volunteers?", opts: ["To invite community members to help paint a mural, no experience needed.", "To announce the permanent closure of the Maple Street shops.", "To recruit professional artists for a paid mural commission.", "To ask residents to report vandalism happening in Maple Alley."], ans: 0 },
+          { q: "2. (Section A) According to Section A, what is required for volunteers under 18?", opts: ["They are not permitted to join the project at all.", "They must be accompanied by an adult for at least the first session.", "They must bring their own painting materials.", "They must complete a separate training course beforehand."], ans: 1 },
+          { q: "3. (Section B) What is the main idea of Section B?", opts: ["Vandalism increases in neighborhoods after a mural is installed.", "Local businesses generally prefer plain, undecorated walls.", "Murals painted by outside artists are always more effective than community ones.", "Community murals can produce measurable social and economic benefits."], ans: 3 },
+          { q: "4. (Section B) In paragraph 1, the phrase foot traffic most nearly means:", opts: ["the amount of paint used on a wall", "the speed at which a project is completed", "the number of people walking through an area", "the number of volunteers who signed up"], ans: 2 },
+          { q: "5. (Section B) According to Section B, why do collaboratively painted murals generate stronger local pride?", opts: ["They are completed much faster than commissioned murals.", "Participants develop a lasting connection to a piece they helped create.", "They are always larger than murals painted by a single artist.", "They are painted using more expensive, higher-quality materials."], ans: 1 },
+          { q: "6. (Section C) What is the main purpose of Section C?", opts: ["To argue that only experienced artists should paint murals.", "To criticize the organizers for poor planning during the project.", "To share how volunteering changed one participant's connection to her neighborhood.", "To explain the technical steps for mixing paint colors."], ans: 2 },
+          { q: "7. (Section C) Why did Teresa originally sign up for the project?", opts: ["She had always dreamed of becoming a professional painter.", "She wanted to reduce vandalism near her home.", "She was assigned by her employer to volunteer.", "Her daughter convinced her to join."], ans: 3 },
+          { q: "8. (Section C) According to Section C, how has Teresa's behavior toward the alley changed?", opts: ["She walks past it on purpose, rather than avoiding it at night.", "She now avoids the alley entirely, even during the day.", "She refuses to discuss the mural with her daughter.", "She has stopped speaking to the other volunteers she met."], ans: 0 },
+          { q: "9. (Cross-Text) How does Teresa's experience in Section C reflect the ideas in Section B?", opts: ["It demonstrates that vandalism increased after the mural was completed.", "Her renewed connection to the alley mirrors the sense of local pride Section B describes.", "It proves that only teenagers benefit from participating in mural projects.", "It shows that murals rarely change how residents feel about a space."], ans: 1 },
+          { q: "10. (Cross-Text) Based on the three sections, what does Teresa's daughter suggest about her mother's future involvement?", opts: ["Teresa has decided to become a professional muralist.", "Teresa no longer wants to volunteer alongside her daughter.", "Teresa plans to stop volunteering after this project ends.", "Teresa is eager to join whatever mural project comes next."], ans: 3 },
+        ],
+      },
+    ],
+  },
+  27: {
+    title: "MET READING PRACTICE - B1+ TEST 7",
+    level: "B1+",
+    timeLimitSeconds: 2700,
+    parts: [
+      {
+        title: "Passage 1: Buildings That Bend, Not Break",
+        level: "B1+ — engineering / science",
+        text: [
+          "For much of architectural history, engineers approached earthquakes with a single instinct: build stronger, stiffer, and heavier. It seemed logical that a more solid structure would better resist a violent shaking of the ground. Modern earthquake engineering has largely reversed this assumption, discovering that a building's ability to survive often depends less on raw strength and more on its ability to move.",
+          "A perfectly rigid building, one that refuses to bend at all, transfers the full force of an earthquake directly into its own structure, and something eventually has to give, usually at the weakest connection point. Engineers now often prefer designs that allow a controlled amount of flexibility, permitting a skyscraper to sway several feet at its peak during a major earthquake without any structural damage. One striking technique involves placing the entire building on base isolators, layers of rubber and steel positioned between the foundation and the structure above, which absorb much of the ground's violent motion before it ever reaches the building itself.",
+          "Another widely used solution is the tuned mass damper, an enormous weight, sometimes hundreds of tons, suspended near the top of a tall building. As the structure begins to sway, the damper swings in the opposite direction, canceling out much of the motion much like a counterbalance. Taipei 101, one of the world's tallest buildings, famously displays its 660-ton damper behind glass, allowing visitors to watch it in action during strong winds or tremors.",
+          "These techniques are expensive, and critics point out that developing countries in high-risk earthquake zones often cannot afford them, meaning the buildings most exposed to disaster are frequently the least protected. Even so, engineers argue that flexible design represents a genuine shift in thinking: rather than fighting the earthquake's force directly, a well-designed building learns, in a sense, to move along with it.",
+        ],
+        questions: [
+          { q: "1. What is the main purpose of the passage?", opts: ["To explain how modern engineering uses flexibility, not just strength, to resist earthquakes.", "To prove that base isolators are the only effective earthquake technology.", "To argue that all buildings should be built as rigidly as possible.", "To describe the exact history of Taipei 101's construction."], ans: 0 },
+          { q: "2. According to the passage, what problem does a perfectly rigid building face during an earthquake?", opts: ["It automatically collapses regardless of its construction quality.", "It becomes too expensive to insure against earthquake damage.", "It transfers the full force of the earthquake into its own structure.", "It sways too far, causing structural connections to loosen."], ans: 2 },
+          { q: "3. In paragraph 3, the word counterbalance most nearly means:", opts: ["a structure designed to collapse safely during a disaster", "something that offsets or neutralizes an opposing force", "a material used only in the foundation of tall buildings", "a device used to measure the exact weight of a building"], ans: 1 },
+          { q: "4. What can be inferred about buildings in developing countries located in high-risk earthquake zones?", opts: ["They are generally safer than buildings in wealthier countries.", "They rely exclusively on base isolators instead of rigid construction.", "They are legally required to install tuned mass dampers.", "They are frequently unable to afford the most protective engineering techniques."], ans: 3 },
+          { q: "5. Why does the author mention Taipei 101's damper being displayed behind glass?", opts: ["To give a concrete, visible example of how a tuned mass damper functions.", "To prove that Taipei 101 is the only building using this technology.", "To explain why the building was originally built without any damper.", "To argue that visible dampers are less effective than hidden ones."], ans: 0 },
+        ],
+      },
+      {
+        title: "Passage 2: Reading Together, One Word at a Time",
+        level: "B1+ — program notice / article / interview set",
+        sections: [
+          {
+            label: "Section A: Program Notice — Adult Literacy Volunteer Tutors Needed",
+            paragraphs: [
+              "The Riverside Public Library is seeking volunteer tutors for its Adult Literacy Circle, which pairs trained volunteers with adult learners working to improve their reading and writing skills. No teaching background is required; the library provides a full training weekend before matching tutors with learners. Sessions take place twice a week for one hour, at times arranged directly between tutor and learner, for a minimum three-month commitment. Volunteers must be at least 18 and pass a basic background check, which the library covers at no cost. Interested applicants can register for the next training session online.",
+            ],
+          },
+          {
+            label: "Section B: The Adults Who Slip Through the Cracks",
+            paragraphs: [
+              "Adult illiteracy is frequently misunderstood as a problem that mainly affects people in developing countries, yet reading difficulties persist among a significant portion of adults in wealthy nations as well, often because early reading struggles went unaddressed during childhood. Many affected adults develop sophisticated coping strategies, memorizing shapes of frequently used words or relying on colleagues to read documents aloud, precisely to avoid the shame commonly associated with adult illiteracy. This shame, researchers note, is frequently the largest barrier to seeking help, often outweighing the practical difficulty of finding a program at all. One-on-one tutoring tends to succeed where classroom instruction previously failed, largely because adult learners can set a pace suited to their specific gaps rather than following a fixed curriculum designed for a group. Programs pairing a single tutor with a single learner over an extended period also report a secondary benefit rarely measured in typical literacy statistics: many learners describe the relationship itself, not just the improved reading skills, as the reason they persisted through an experience they had long avoided out of embarrassment.",
+            ],
+          },
+          {
+            label: "Section C: Interview — Two Voices from the Circle",
+            paragraphs: [
+              "Robert Ellison spent nearly forty years avoiding situations that required reading aloud before finally joining the Adult Literacy Circle at 61. \"I got very good at hiding it,\" he admitted. \"I'd tell people I forgot my glasses so they'd read the menu to me.\" His tutor, a retired schoolteacher named Marjorie Hale, says she quickly abandoned the structured lesson plan she had originally prepared. \"Robert didn't need a curriculum; he needed someone patient enough to let him go at his own pace without flinching when he got stuck.\" After eight months together, Robert recently read a bedtime story to his granddaughter for the first time. \"She has no idea what that moment meant to me,\" he said quietly. Marjorie, for her part, says the experience changed her own assumptions about teaching. \"I spent thirty years in a classroom convinced that structure was everything. Robert taught me that sometimes the relationship has to come first, and the structure can follow.\"",
+            ],
+          },
+        ],
+        questions: [
+          { q: "1. (Section A) What is the main purpose of the notice?", opts: ["To announce that the library's literacy program is permanently ending.", "To advertise paid teaching positions at the Riverside Public Library.", "To recruit volunteer tutors for an adult reading and writing program.", "To require all library visitors to complete a reading test."], ans: 2 },
+          { q: "2. (Section A) According to Section A, what is required before a volunteer is matched with a learner?", opts: ["At least one year of prior tutoring experience.", "A university degree in education.", "A personal recommendation from a current tutor.", "Completion of a full training weekend."], ans: 3 },
+          { q: "3. (Section B) What is the main idea of Section B?", opts: ["Adult illiteracy mainly affects people living in developing countries.", "Shame is often the largest barrier preventing adults from seeking reading help.", "Classroom instruction is always more effective than one-on-one tutoring.", "Most adults with reading difficulties are unaware of their own struggles."], ans: 1 },
+          { q: "4. (Section B) In paragraph 1, the word coping most nearly means:", opts: ["dealing with a difficulty, often through indirect strategies", "permanently solving a problem without further effort", "openly discussing a difficulty with strangers", "completely ignoring a problem without any response"], ans: 0 },
+          { q: "5. (Section B) According to Section B, why does one-on-one tutoring often succeed where classroom instruction failed?", opts: ["It requires learners to memorize a fixed curriculum more quickly.", "It avoids any need for a trained or experienced tutor.", "It allows the pace to be set according to the learner's specific gaps.", "It is significantly cheaper than group classroom instruction."], ans: 2 },
+          { q: "6. (Section C) What is the main purpose of Section C?", opts: ["To criticize Marjorie's original teaching approach as ineffective.", "To explain the specific curriculum used in the Adult Literacy Circle.", "To argue that only retired teachers should volunteer as tutors.", "To share how a tutoring relationship changed both participants' perspectives."], ans: 3 },
+          { q: "7. (Section C) How did Robert previously avoid reading aloud in public?", opts: ["He claimed he had forgotten his glasses.", "He hired a professional reader to accompany him.", "He asked his granddaughter to read for him.", "He refused to enter restaurants that used printed menus."], ans: 0 },
+          { q: "8. (Section C) According to Section C, what did Marjorie do after meeting Robert?", opts: ["She recommended he switch to a different tutor.", "She abandoned her original structured lesson plan.", "She reported his progress to the library's director.", "She insisted on following her original curriculum exactly."], ans: 1 },
+          { q: "9. (Cross-Text) How does Robert and Marjorie's story in Section C support the claims made in Section B?", opts: ["It proves that only retired teachers are effective literacy tutors.", "It shows that shame rarely plays a role in adult literacy struggles.", "It illustrates how a patient, one-on-one relationship can succeed where a fixed structure might not, as Section B describes.", "It demonstrates that classroom instruction is more effective for adult learners."], ans: 2 },
+          { q: "10. (Cross-Text) Based on the three sections, what personal milestone did Robert reach after eight months in the program described in Section A?", opts: ["He read a bedtime story aloud to his granddaughter for the first time.", "He was hired as a paid tutor for the Adult Literacy Circle.", "He passed the library's background check for the first time.", "He completed his tutor training and began teaching others."], ans: 0 },
+        ],
+      },
+    ],
+  },
+  28: {
+    title: "MET READING PRACTICE - B1+ TEST 8",
+    level: "B1+",
+    timeLimitSeconds: 2700,
+    parts: [
+      {
+        title: "Passage 1: When Senses Mix",
+        level: "B1+ — science / psychology",
+        text: [
+          "For most people, the five senses operate along separate, well-defined channels: sounds are heard, colors are seen, and flavors are tasted, each processed in its own region of the brain without interfering with the others. For a small percentage of the population, however, these boundaries blur in genuinely startling ways. People with synesthesia might consistently see the number seven as blue, taste chicken as distinctly \"pointy,\" or perceive each day of the week as occupying a specific location in physical space.",
+          "Synesthesia is not a disorder in the traditional sense, and researchers now believe it results from unusually dense neural connections between brain regions that, in most people, remain comparatively isolated from one another. Crucially, these cross-sensory experiences are involuntary and remarkably consistent over time: a synesthete who associates the letter A with the color red at age ten will typically still associate A with that exact same shade of red decades later, a consistency researchers have used as a reliable way to distinguish genuine synesthesia from mere imagination or exaggeration.",
+          "Estimates of how common synesthesia actually is vary considerably, partly because many people who experience it simply assume, for most of their lives, that everyone perceives the world this way and therefore never think to mention it. One frequently cited study suggests roughly one in twenty-three people experience some form of the condition, though far fewer report the most dramatic manifestations described in popular accounts.",
+          "Rather than being an obstacle, synesthesia appears surprisingly common among musicians, artists, and writers, who sometimes credit their heightened, cross-sensory perception with feeding their creative work. Composers who \"see\" specific colors while listening to particular musical keys, for instance, have described deliberately choosing which key to compose in partly based on the color it evokes, using a sensory experience most people will never have as an unconventional creative tool.",
+        ],
+        questions: [
+          { q: "1. What is the main purpose of the passage?", opts: ["To explain why the five senses are always processed in identical brain regions.", "To prove that all musicians and artists experience synesthesia.", "To describe synesthesia and explain how it differs from typical sensory experience.", "To argue that synesthesia should be classified as a serious medical disorder."], ans: 2 },
+          { q: "2. According to the passage, what do researchers believe causes synesthesia?", opts: ["A learned skill taught specifically to musicians and artists.", "A temporary condition that fades completely by adulthood.", "A childhood habit of intentionally imagining colors while reading.", "Unusually dense neural connections between brain regions normally more separate."], ans: 3 },
+          { q: "3. In paragraph 2, the word involuntary most nearly means:", opts: ["deliberately practiced and improved over time", "happening automatically, without conscious control", "occurring only once in a person's lifetime", "limited exclusively to visual experiences"], ans: 1 },
+          { q: "4. What can be inferred about why synesthesia is difficult to accurately measure?", opts: ["Synesthesia only appears in people who have received formal artistic training.", "Many people with synesthesia assume their experience is universal and don't report it.", "Researchers have not yet developed any reliable way to test for the condition.", "Most synesthetes actively hide their experiences out of fear of ridicule."], ans: 1 },
+          { q: "5. Why does the author mention composers choosing a musical key based on its associated color?", opts: ["To give an example of synesthesia being used as a creative tool.", "To explain why most composers avoid using unconventional creative methods.", "To argue that all composers must experience synesthesia to succeed.", "To prove that musical keys have an official, standardized color."], ans: 0 },
+        ],
+      },
+      {
+        title: "Passage 2: Standing Up to Sitting Down",
+        level: "B1+ — workplace email / article / interview set",
+        sections: [
+          {
+            label: "Section A: Workplace Email — Two-Week Standing Desk Challenge",
+            paragraphs: [
+              "To all staff: HR is launching a two-week Standing Desk Challenge starting next Monday. Employees who sign up will receive a temporary adjustable desk converter for their workstation and are encouraged to stand for at least two hours during each workday, tracked through a simple daily log. This is entirely optional and reversible; anyone may return their converter and withdraw at any point without explanation. Participants who complete the full two weeks will be entered into a drawing for a permanent standing desk. Please reply to this email by Thursday to reserve a converter, as supplies are limited to the first thirty employees.",
+            ],
+          },
+          {
+            label: "Section B: The Hidden Cost of a Comfortable Chair",
+            paragraphs: [
+              "Modern office work has quietly created one of the most sedentary lifestyles in human history, with many employees spending upwards of eight hours a day seated with minimal interruption. Public health researchers now describe prolonged sitting as an independent risk factor for several chronic conditions, meaning its effects persist even among people who exercise regularly outside of work hours, a finding that initially surprised many in the field. Standing desks have emerged as one popular response, though the evidence for their benefits is more nuanced than marketing materials often suggest. Standing continuously for long stretches carries its own drawbacks, including increased strain on the lower back and legs, which is why occupational health experts generally recommend alternating between sitting and standing throughout the day rather than adopting either position exclusively. The clearest, most consistently documented benefit of standing desks may not be physiological at all: employees who stand periodically report noticeably higher energy levels and reduced afternoon fatigue, likely because the simple act of changing posture interrupts the physical stagnation that contributes to feeling sluggish.",
+            ],
+          },
+          {
+            label: "Section C: Interview — Two Weeks on My Feet",
+            paragraphs: [
+              "Devon Marsh, a customer support representative, signed up for the challenge mostly out of curiosity rather than any particular back complaint. \"The first two days were honestly rough,\" he admitted. \"My legs were sore by mid-afternoon, and I found myself sitting back down more than I wanted to.\" By the end of the first week, though, Devon noticed something he hadn't expected. \"I stopped getting that heavy, sleepy feeling around three o'clock that used to hit me every single day.\" He was careful to add that standing all day wasn't realistic either. \"I settled into a rhythm, maybe forty-five minutes standing, then sitting for a while, back and forth.\" Devon didn't win the drawing for a permanent desk, but he liked the converter enough to ask if he could purchase his own. \"I went in expecting sore legs and nothing else,\" he said. \"I didn't expect to actually feel more alert by the afternoon. That part surprised me more than anything.\"",
+            ],
+          },
+        ],
+        questions: [
+          { q: "1. (Section A) What is the main purpose of the email?", opts: ["To announce that all office chairs are being permanently removed.", "To require all employees to stand for the entire workday.", "To inform staff that standing desks caused a workplace injury.", "To invite employees to voluntarily try using a standing desk converter."], ans: 3 },
+          { q: "2. (Section A) According to Section A, what happens if an employee wants to stop participating?", opts: ["They must complete the full two weeks regardless.", "They must first receive written permission from HR.", "They may withdraw at any point without explanation.", "They are automatically removed from the prize drawing only."], ans: 2 },
+          { q: "3. (Section B) What is the main idea of Section B?", opts: ["Exercising outside of work fully cancels out the risks of sitting at work.", "Standing continuously all day is the healthiest possible option for employees.", "Sitting for long periods has no measurable effect on physical health.", "Standing desks offer clear benefits, but the full picture is more nuanced than marketing suggests."], ans: 3 },
+          { q: "4. (Section B) In paragraph 1, the word sedentary most nearly means:", opts: ["involving little physical movement", "requiring specialized medical training", "highly physically demanding", "occurring only outdoors"], ans: 0 },
+          { q: "5. (Section B) According to Section B, what do occupational health experts generally recommend?", opts: ["Standing continuously for the entire workday without sitting.", "Sitting exclusively, since standing desks provide no real benefit.", "Alternating between sitting and standing throughout the day.", "Avoiding both sitting and standing in favor of walking meetings."], ans: 2 },
+          { q: "6. (Section C) What is the main purpose of Section C?", opts: ["To explain the technical specifications of the desk converter.", "To share one employee's personal experience trying a standing desk.", "To argue that all employees should be required to join the challenge.", "To criticize the Standing Desk Challenge for causing back injuries."], ans: 1 },
+          { q: "7. (Section C) According to Section C, what did Devon experience during the first two days?", opts: ["A refusal to continue past the first day.", "Sore legs and a tendency to sit back down more than planned.", "Immediate improvement with no adjustment period.", "Increased afternoon energy and no discomfort at all."], ans: 1 },
+          { q: "8. (Section C) What did Devon do after the challenge ended?", opts: ["He returned his converter and never used one again.", "He won the drawing for a permanent standing desk.", "He recommended the office remove all standing desks.", "He asked to purchase his own converter."], ans: 3 },
+          { q: "9. (Cross-Text) How does Devon's experience in Section C reflect the ideas in Section B?", opts: ["His reduced afternoon fatigue reflects the energy-related benefit Section B highlights as the clearest advantage.", "It shows that standing continuously all day is more effective than alternating.", "It proves that standing desks eliminate all lower back strain entirely.", "It demonstrates that sitting has no real effect on daily energy levels."], ans: 0 },
+          { q: "10. (Cross-Text) Based on the three sections, how did Devon most likely use his desk converter by the end of the challenge?", opts: ["By using it only during the final afternoon of the challenge.", "By sitting the whole time and never adjusting the converter.", "By alternating between standing and sitting throughout the day.", "By standing for the entire eight-hour workday without sitting."], ans: 2 },
+        ],
+      },
+    ],
+  },
+  29: {
+    title: "MET READING PRACTICE - B1+ TEST 9",
+    level: "B1+",
+    timeLimitSeconds: 2700,
+    parts: [
+      {
+        title: "Passage 1: The Milkmaid's Clue",
+        level: "B1+ — history / medicine",
+        text: [
+          "By the late 1700s, smallpox killed an estimated ten percent of the population in some European cities, and survivors were frequently left permanently scarred or blind. Edward Jenner, a country doctor in rural England, had noticed something that other physicians had dismissed as folk superstition: local milkmaids who had previously caught a much milder disease called cowpox from cattle seemed to never contract smallpox afterward, even during severe outbreaks.",
+          "In 1796, Jenner decided to test this observation directly, using a method that would be considered wildly unethical today. He took fluid from a cowpox sore on a milkmaid's hand and deliberately introduced it into small cuts on the arm of an eight-year-old boy named James Phipps. The boy developed a mild fever and a small sore, then recovered fully within days. Several weeks later, Jenner exposed the boy directly to smallpox itself, a deliberate and dangerous test. James did not develop the disease.",
+          "Jenner repeated the experiment on several more subjects, and after his results were published, other physicians throughout Europe cautiously began adopting the technique, though skepticism remained widespread for years, partly because Jenner could not yet explain why exposure to a related, milder disease would provide protection. He coined the term \"vaccine,\" from vacca, the Latin word for cow, in recognition of the technique's unusual biological origin.",
+          "It would take nearly two centuries and a global vaccination campaign before smallpox became the only human disease ever officially eradicated, declared eliminated worldwide by the World Health Organization in 1980. Jenner never fully understood the immune mechanism behind his discovery, since that explanation required a scientific understanding of the immune system that would not exist for another century, yet his careful, methodical testing of a folk observation is now widely regarded as the founding moment of modern immunology.",
+        ],
+        questions: [
+          { q: "1. What is the main purpose of the passage?", opts: ["To explain why smallpox remains a serious disease in the modern world.", "To argue that milkmaids should be credited as the true inventors of vaccination.", "To describe how Jenner's investigation of a folk observation led to the first vaccine.", "To prove that Jenner fully understood the immune system before his experiment."], ans: 2 },
+          { q: "2. According to the passage, what had local milkmaids seemingly gained from catching cowpox?", opts: ["A mild fever that recurred every year during outbreaks.", "An apparent immunity that prevented them from later catching smallpox.", "A permanent scar that identified them to other villagers.", "A stronger resistance to unrelated diseases spread by cattle."], ans: 1 },
+          { q: "3. In paragraph 3, the word skepticism most nearly means:", opts: ["a formal scientific method of testing", "a legal requirement imposed by a government", "widespread enthusiasm and immediate acceptance", "doubt or a reluctance to believe something"], ans: 3 },
+          { q: "4. What can be inferred about why other physicians were initially cautious about Jenner's technique?", opts: ["Jenner could not yet explain the biological reason it worked.", "Cowpox was considered more dangerous than smallpox itself.", "Jenner refused to publish his results for other doctors to review.", "The technique had never been tested on more than one person."], ans: 0 },
+          { q: "5. Why does the author mention that smallpox was declared eradicated in 1980?", opts: ["To show the eventual, large-scale outcome of Jenner's original discovery.", "To prove that Jenner personally traveled the world administering vaccines.", "To explain why cowpox no longer exists in modern cattle populations.", "To argue that vaccination campaigns are no longer necessary today."], ans: 0 },
+        ],
+      },
+      {
+        title: "Passage 2: The Library Where You Borrow a Drill",
+        level: "B1+ — community notice / article / interview set",
+        sections: [
+          {
+            label: "Section A: Community Notice — Westside Tool Library Now Open",
+            paragraphs: [
+              "The Westside Tool Library has officially opened its doors, offering residents access to over 300 tools, from power drills and ladders to lawn mowers and pressure washers, for a simple annual membership fee of $40. Members can borrow up to three tools at a time for a one-week loan period, renewable if no one else has reserved the item. Unlike hardware store rentals, there is no per-day charge; the annual fee covers unlimited borrowing. A short orientation session, required for first-time borrowers of power tools, is offered every Tuesday evening.",
+            ],
+          },
+          {
+            label: "Section B: Why Own It When You Can Borrow It?",
+            paragraphs: [
+              "Tool libraries belong to a broader trend sometimes called the sharing economy, built on the observation that many household items are used only rarely yet still purchased individually by nearly every household that might need them. A power drill, researchers studying ownership patterns have noted, is used on average for only a few minutes total over its entire lifetime, making outright ownership a strikingly inefficient use of both money and storage space for infrequent users. Lending libraries address this inefficiency directly, allowing a single tool to serve dozens or even hundreds of households instead of sitting unused in a single garage. Beyond the practical savings, organizers of tool libraries frequently report an unplanned social benefit: because borrowing typically requires a brief conversation with staff or fellow members about the project at hand, first-time borrowers often leave with informal advice they didn't know they needed, something a retail purchase rarely provides. Critics note one genuine limitation, however: shared tools inevitably experience more wear from multiple users, meaning libraries must budget consistently for repair and eventual replacement, a cost that individual owners rarely need to plan around as carefully.",
+            ],
+          },
+          {
+            label: "Section C: Interview — A Deck Built on Borrowed Tools",
+            paragraphs: [
+              "When Nathan Ochieng decided to build a small deck behind his house, he initially priced out buying every tool he would need and was startled by the total. \"A circular saw, a proper drill, a level, sandpaper attachments, I was looking at several hundred dollars for tools I knew I'd probably use once,\" he said. A coworker mentioned the newly opened Westside Tool Library, and Nathan signed up mostly out of skepticism that it would actually have what he needed. \"I assumed I'd show up and find a couple of rusty hammers,\" he admitted. \"Instead, the drill I borrowed was newer than the one my own father owns.\" What surprised him most wasn't the selection, though, but the orientation session he was required to attend. \"I mentioned I'd never used a circular saw before, and the volunteer running the session spent twenty extra minutes just walking me through it safely. I didn't expect a lending library to feel like getting free instruction too.\" Nathan finished the deck over two long weekends and has since renewed his membership, joking that he now has \"zero interest in owning a garage full of tools I'll use twice a year.\"",
+            ],
+          },
+        ],
+        questions: [
+          { q: "1. (Section A) What is the main purpose of the notice?", opts: ["To advertise a hardware store's new daily rental pricing.", "To warn residents that power tool borrowing is no longer permitted.", "To recruit volunteers to repair broken power tools.", "To announce the opening of a tool-lending service and explain its membership terms."], ans: 3 },
+          { q: "2. (Section A) According to Section A, how many tools can a member borrow at once?", opts: ["Only one tool per membership year.", "Up to three tools at a time.", "An unlimited number of tools per visit.", "Up to three hundred tools at a time."], ans: 1 },
+          { q: "3. (Section B) What is the main idea of Section B?", opts: ["Owning tools individually is always cheaper than joining a tool library.", "Shared tools require no additional maintenance compared to owned ones.", "Tool libraries address the inefficiency of rarely-used individual ownership.", "Most households use their power tools every single day."], ans: 2 },
+          { q: "4. (Section B) In paragraph 1, the word inefficient most nearly means:", opts: ["officially approved by a government", "impossible to measure accurately", "not making good use of resources", "extremely fast and productive"], ans: 2 },
+          { q: "5. (Section B) According to Section B, what genuine limitation do critics point out about tool libraries?", opts: ["Tool libraries cannot offer any safety instruction to new borrowers.", "Shared tools experience more wear, requiring ongoing repair budgets.", "Members are legally prohibited from borrowing power tools.", "Annual membership fees are typically higher than store rental prices."], ans: 1 },
+          { q: "6. (Section C) What is the main purpose of Section C?", opts: ["To explain the exact construction steps for building a deck.", "To argue that tool libraries should stop offering orientation sessions.", "To criticize Nathan for lacking basic tool skills.", "To share how borrowing tools helped one resident complete a home project."], ans: 3 },
+          { q: "7. (Section C) Why did Nathan originally consider the tool library skeptically?", opts: ["He assumed it would only have old, poor-quality tools.", "He preferred renting tools from a hardware store instead.", "He did not believe the membership fee was affordable.", "He had already purchased all the tools he needed."], ans: 0 },
+          { q: "8. (Section C) According to Section C, what surprised Nathan most about his experience?", opts: ["The poor condition of the tools he borrowed.", "The long wait time to borrow a circular saw.", "The extra, unplanned instruction he received during orientation.", "The high cost of the annual membership fee."], ans: 2 },
+          { q: "9. (Cross-Text) How does Nathan's experience in Section C support the claims made in Section B?", opts: ["It illustrates both the cost savings and the unplanned social benefit Section B describes.", "It demonstrates that most borrowers already have prior experience with power tools.", "It shows that tool libraries rarely offer any informal advice to borrowers.", "It proves that shared tools are always in worse condition than personally owned ones."], ans: 0 },
+          { q: "10. (Cross-Text) Based on the three sections, why did Nathan renew his membership after finishing the deck?", opts: ["He was offered a discount for renewing within two weekends.", "He needed the tools again immediately for a second identical project.", "He was required to renew as a condition of the orientation session.", "He realized owning a garage full of rarely-used tools made little sense for him."], ans: 3 },
+        ],
+      },
+    ],
+  },
+  30: {
+    title: "MET READING PRACTICE - B1+ TEST 10",
+    level: "B1+",
+    timeLimitSeconds: 2700,
+    parts: [
+      {
+        title: "Passage 1: The Machine From the Sea",
+        level: "B1+ — history / archaeology",
+        text: [
+          "In 1901, sponge divers exploring a shipwreck off the coast of a small Greek island discovered several corroded bronze fragments among statues and pottery. For decades, these fragments sat largely ignored in a museum, dismissed as unremarkable pieces of scrap. It was not until researchers examined the fragments more closely that they realized the pieces contained an intricate arrangement of gears, dozens of them, of a complexity that seemed impossible for anything built before the medieval period.",
+          "The device, now known as the Antikythera mechanism, has been dated to roughly 100 BCE, more than a thousand years before any comparably complex geared machine is known to have existed anywhere else in the world. Using X-ray imaging decades later, researchers finally deciphered the machine's function: it was an astronomical calculator, capable of predicting the positions of the sun and moon, forecasting eclipses years in advance, and even tracking the four-year cycle of the ancient Olympic Games.",
+          "What continues to puzzle historians is not merely the machine's existence but its apparent isolation. No simpler, earlier prototypes have ever been found, which is highly unusual for a technology this sophisticated; inventions of this complexity typically leave behind a visible trail of cruder, earlier versions. Some researchers suspect that similar devices may simply not have survived, since bronze was frequently melted down and reused in antiquity, meaning the Antikythera mechanism may have escaped destruction purely by accident, sinking to the ocean floor before it could be recycled like so many similar objects likely were.",
+          "Modern engineers who have built working replicas describe the mechanical sophistication as remarkable even by later standards, noting that comparably complex geared clockwork would not reappear in Europe until roughly the fourteenth century. The device has permanently altered assumptions about ancient engineering, serving as a reminder that historical technological progress was likely far less steady and predictable than the simplified, linear narrative often taught in schools.",
+        ],
+        questions: [
+          { q: "1. What is the main purpose of the passage?", opts: ["To argue that ancient Greek sponge divers secretly built medieval clockwork.", "To describe the Antikythera mechanism and explain why its existence puzzles historians.", "To explain the modern process of recycling bronze objects.", "To prove that eclipses cannot be accurately predicted without modern technology."], ans: 1 },
+          { q: "2. According to the passage, what was the Antikythera mechanism eventually determined to be?", opts: ["A decorative bronze statue with no functional purpose.", "A ceremonial object used exclusively during the Olympic Games.", "An early prototype of a medieval sailing compass.", "An astronomical calculator that predicted celestial events."], ans: 3 },
+          { q: "3. In paragraph 3, the word isolation most nearly means:", opts: ["existing without related earlier or similar examples", "being physically located underwater", "being made from a single type of metal", "remaining completely undamaged over time"], ans: 0 },
+          { q: "4. What can be inferred about why no simpler, earlier versions of the mechanism have been found?", opts: ["Simpler versions were never developed before the final design was built.", "Earlier prototypes may have been melted down and reused before ever being discovered.", "Ancient Greek engineers deliberately destroyed all their early prototypes.", "The Antikythera mechanism was the very first machine ever built by humans."], ans: 1 },
+          { q: "5. Why does the author mention that comparable clockwork did not reappear in Europe until the fourteenth century?", opts: ["To argue that European engineers copied the design directly from Greece.", "To prove that the mechanism was actually built during the medieval period.", "To emphasize how far ahead of its time the mechanism's engineering was.", "To explain why modern replicas cannot be built using ancient methods."], ans: 2 },
+        ],
+      },
+      {
+        title: "Passage 2: When the Square Comes Alive After Dark",
+        level: "B1+ — event notice / article / interview set",
+        sections: [
+          {
+            label: "Section A: Event Notice — Riverside Night Market Launches Friday",
+            paragraphs: [
+              "The city's first weekly Night Market opens this Friday at Riverside Square, running from 6:00 to 11:00 PM every Friday through the end of summer. More than 40 vendors, including local food stalls, independent craftspeople, and secondhand clothing sellers, will set up under string lights along the closed-off street. Entry is free, though vendors set their own prices. Live music begins at 7:30 PM on a small stage at the square's center. Organizers ask visitors to walk or use public transportation where possible, as nearby parking will be limited due to the street closure.",
+            ],
+          },
+          {
+            label: "Section B: Why Cities Are Falling for Night Markets",
+            paragraphs: [
+              "Night markets, long a familiar fixture of cities across parts of Asia, have been steadily gaining popularity in cities elsewhere over the past decade, and urban planners increasingly view them as an inexpensive way to revitalize underused public spaces. Because a night market typically requires only temporary stalls, lighting, and a closed street rather than any permanent construction, cities can pilot the concept with minimal financial risk, expanding it only if attendance justifies further investment. Small vendors, particularly those without the capital to rent a permanent storefront, often find night markets to be a far more accessible entry point into running a business, since stall fees are typically a small fraction of monthly commercial rent. Economists studying these markets note a further effect worth mentioning: surrounding businesses, including restaurants and shops that stay open later on market nights, frequently report a modest increase in evening sales, even among customers who never buy anything from the market stalls themselves. Skeptics caution that market novelty commonly fades after the first season, meaning organizers must actively rotate vendors and offerings to sustain long-term interest rather than assuming an initial surge in attendance will continue indefinitely.",
+            ],
+          },
+          {
+            label: "Section C: Interview — From Kitchen Table to Market Stall",
+            paragraphs: [
+              "Grace Adeyemi had been selling homemade jam out of her kitchen to friends and neighbors for two years before the Night Market gave her a reason to try something bigger. \"I'd looked into renting a small shop once, and the monthly rent alone made me close the browser tab immediately,\" she said. \"A market stall fee for one night a week felt like something I could actually afford to try.\" Her first Friday was, in her words, \"terrifying and completely sold out within two hours.\" Grace says the market has changed more than just her income. \"I used to think of this as a hobby I did quietly at home. Now I have regular customers who show up every single Friday asking what new flavor I've made.\" She has noticed something else, too: the coffee shop next to her usual stall location has started staying open later on market nights, and the owner recently thanked her for \"bringing him customers he didn't know he was missing.\" Grace is already saving her stall earnings toward eventually renting a small permanent kitchen space, something that felt entirely out of reach before the market opened.",
+            ],
+          },
+        ],
+        questions: [
+          { q: "1. (Section A) What is the main purpose of the notice?", opts: ["To require nearby businesses to close early on Fridays.", "To advertise a one-time music festival with no vendors.", "To announce the launch of a new weekly night market event.", "To warn residents that Riverside Square is permanently closing."], ans: 2 },
+          { q: "2. (Section A) According to Section A, why are visitors encouraged to walk or use public transportation?", opts: ["Because the square does not allow any vehicles at all, ever.", "Because parking will be limited due to the street closure.", "Because vendors will only accept customers who arrive on foot.", "Because live music will not begin until visitors arrive."], ans: 1 },
+          { q: "3. (Section B) What is the main idea of Section B?", opts: ["Permanent storefronts are always more profitable than market stalls.", "Night markets are only successful in cities across Asia.", "Surrounding businesses typically lose customers on market nights.", "Night markets offer cities a low-risk way to revitalize public spaces and support small vendors."], ans: 3 },
+          { q: "4. (Section B) In paragraph 1, the word revitalize most nearly means:", opts: ["to bring new energy or activity back to something", "to increase the legal restrictions placed on something", "to permanently close off public access to something", "to reduce the overall size of something"], ans: 0 },
+          { q: "5. (Section B) According to Section B, what caution do skeptics raise about night markets?", opts: ["Initial novelty often fades, so organizers must rotate offerings to sustain interest.", "Surrounding businesses always lose money during market hours.", "Vendors are rarely able to afford the required stall fees.", "Night markets are illegal in most cities outside of Asia."], ans: 0 },
+          { q: "6. (Section C) What is the main purpose of Section C?", opts: ["To explain the technical process of making homemade jam.", "To criticize the market for being too expensive for new vendors.", "To share how a market stall helped a home seller grow her small business.", "To argue that permanent shops are always better than market stalls."], ans: 2 },
+          { q: "7. (Section C) Why did Grace decide against renting a permanent shop earlier?", opts: ["She preferred selling exclusively to friends and neighbors.", "She believed her jam would not sell outside her neighborhood.", "She was told homemade food could not legally be sold in shops.", "The monthly rent was far more than she felt she could afford."], ans: 3 },
+          { q: "8. (Section C) According to Section C, what happened at the coffee shop next to Grace's stall?", opts: ["It closed permanently due to competition from the market.", "It began staying open later and gained new customers.", "It stopped selling coffee on market nights entirely.", "It hired Grace to sell jam inside the shop."], ans: 1 },
+          { q: "9. (Cross-Text) How does Grace's experience in Section C support the claims made in Section B?", opts: ["It shows that market vendors never benefit surrounding businesses.", "It proves that permanent shops are cheaper than market stalls.", "It provides a concrete example of both the accessible entry point and the spillover benefit to nearby businesses described in Section B.", "It demonstrates that night markets rarely attract repeat customers."], ans: 2 },
+          { q: "10. (Cross-Text) Based on the three sections, what is Grace most likely saving her market earnings for?", opts: ["A larger stall fee at a different, more expensive market.", "A future permanent kitchen space of her own.", "A vacation unrelated to her jam business.", "Advertising to compete directly with the coffee shop."], ans: 1 },
         ],
       },
     ],

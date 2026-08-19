@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { getMetResult } from "./metScore";
-import { saveTestResult } from "./lib/saveTestResult";
+import saveTestResult from "./lib/saveTestResult";
 
 const grammarDB = [
   { q: "Meteorologists ______ the storm system closely since it formed offshore.", opts: ["A. tracked", "B. have been tracking", "C. are tracking", "D. had tracked"], ans: 1 },
@@ -39,7 +38,6 @@ export default function Grammar20() {
   const [timeLeft,  setTimeLeft]  = useState(1200);
   const [scoreText, setScoreText] = useState("—/20");
   const [showScore, setShowScore] = useState(false);
-  const [metResult, setMetResult] = useState(null);
   const timerRef = useRef(null);
   const startTimeRef = useRef(Date.now());
 
@@ -85,12 +83,10 @@ export default function Grammar20() {
       });
       setScoreText(`${score} / 20`);
       setShowScore(true);
-      const met = getMetResult(score, grammarDB.length);
-      setMetResult(met);
       const durationSeconds = Math.round((Date.now() - startTimeRef.current) / 1000);
       saveTestResult({
         module: MODULE, testNumber: TEST_NUMBER, scoreRaw: score, scoreTotal: grammarDB.length,
-        cefrLevel: met?.level ?? null, questionDetails, durationSeconds,
+        questionDetails, durationSeconds,
       });
       if (!auto) alert(`Exam finished!\nYour score: ${score} / 20\n\nYou can now review your answers using the navigator.`);
       return prev;
@@ -229,13 +225,6 @@ export default function Grammar20() {
               <button key={i} onClick={() => setCurrentQ(i)} style={paletteBtnStyle(i)}>{i + 1}</button>
             ))}
           </div>
-                    {showScore && metResult && (
-            <div style={{marginTop:14,padding:"18px 14px",background:"#0c1c2e",borderRadius:10,textAlign:"center",border:"2px solid #e8c96b"}}>
-              <div style={{fontSize:11,color:"rgba(255,255,255,.6)",fontWeight:700,textTransform:"uppercase",letterSpacing:".1em",marginBottom:8}}>MET Estimated Level</div>
-              <div style={{fontSize:34,fontWeight:800,color:"#e8c96b",lineHeight:1}}>{metResult.score}/80</div>
-              <div style={{fontSize:16,fontWeight:700,color:"#fff",marginTop:6}}>{metResult.level}</div>
-            </div>
-          )}
                     {showScore && (
             <div style={{marginTop:14,padding:14,background:"#f1f2f6",borderRadius:8,textAlign:"center"}}>
               <div style={{fontSize:11,color:"#7f8c8d",fontWeight:600,textTransform:"uppercase",letterSpacing:".08em",marginBottom:4}}>Final Score</div>

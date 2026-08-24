@@ -7,6 +7,7 @@ import Admin from "./Admin";
 import Dashboard from "./Dashboard";
 import SpeakingMenu from "./SpeakingMenu";
 import GrammarMenu from "./GrammarMenu";
+import GrammarTopicsMenu from "./GrammarTopicsMenu";
 import ReadingMenu from "./ReadingMenu";
 import WritingMenu from "./WritingMenu";
 import Writing1 from "./writing1";
@@ -49,6 +50,12 @@ import Grammar17 from "./grammar17";
 import Grammar18 from "./grammar18";
 import Grammar19 from "./grammar19";
 import Grammar20 from "./grammar20";
+import GrammarTopic1 from "./grammarTopic1";
+import GrammarTopic2 from "./grammarTopic2";
+import GrammarTopic3 from "./grammarTopic3";
+import GrammarTopic4 from "./grammarTopic4";
+import GrammarTopic5 from "./grammarTopic5";
+import GrammarTopic6 from "./grammarTopic6";
 import Speaking1 from "./speaking1";
 import Speaking2 from "./speaking2";
 import Speaking3 from "./speaking3";
@@ -169,6 +176,13 @@ export default function App() {
         <Route path="/grammar/test/18" element={<ProtectedRoute><Grammar18 /></ProtectedRoute>} />
         <Route path="/grammar/test/19" element={<ProtectedRoute><Grammar19 /></ProtectedRoute>} />
         <Route path="/grammar/test/20" element={<ProtectedRoute><Grammar20 /></ProtectedRoute>} />
+        <Route path="/grammar/topics" element={<ProtectedRoute><GrammarTopicsMenu /></ProtectedRoute>} />
+        <Route path="/grammar/topic/1" element={<ProtectedRoute><GrammarTopic1 /></ProtectedRoute>} />
+        <Route path="/grammar/topic/2" element={<ProtectedRoute><GrammarTopic2 /></ProtectedRoute>} />
+        <Route path="/grammar/topic/3" element={<ProtectedRoute><GrammarTopic3 /></ProtectedRoute>} />
+        <Route path="/grammar/topic/4" element={<ProtectedRoute><GrammarTopic4 /></ProtectedRoute>} />
+        <Route path="/grammar/topic/5" element={<ProtectedRoute><GrammarTopic5 /></ProtectedRoute>} />
+        <Route path="/grammar/topic/6" element={<ProtectedRoute><GrammarTopic6 /></ProtectedRoute>} />
         <Route path="/writing" element={<ProtectedRoute><WritingMenu /></ProtectedRoute>} />
         <Route path="/writing/test/1" element={<ProtectedRoute><Writing1 /></ProtectedRoute>} />
         <Route path="/writing/test/2" element={<ProtectedRoute><Writing2 /></ProtectedRoute>} />

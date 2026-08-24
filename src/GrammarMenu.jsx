@@ -14,7 +14,30 @@ export default function GrammarMenu() {
         ← Back to Dashboard
       </Link>
       <h1 style={{ color: "#2c3e50" }}>Grammar Practice — MET Starters</h1>
-      <p style={{ color: "#7f8c8d", marginBottom: 30 }}>A2 &amp; B1 levels · 20 questions per block · 20 minutes each.</p>
+      <p style={{ color: "#7f8c8d", marginBottom: 20 }}>A2 &amp; B1 levels · 20 questions per block · 20 minutes each.</p>
+      <Link
+        to="/grammar/topics"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 12,
+          padding: "16px 20px",
+          background: "#2c3e50",
+          borderRadius: 10,
+          textDecoration: "none",
+          color: "#ffffff",
+          marginBottom: 30,
+        }}
+      >
+        <span>
+          <div style={{ fontWeight: "bold", fontSize: 15 }}>📚 Practice by Topic</div>
+          <div style={{ fontSize: 12.5, opacity: 0.75, marginTop: 2 }}>
+            Presente, pasado, futuro (will), going to, modal verbs, connectors — 30 questions per topic, with answer explanations.
+          </div>
+        </span>
+        <span style={{ fontSize: 20 }}>→</span>
+      </Link>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 12 }}>
         {tests.map((n) => {
           const level = grammarContent[n].level;

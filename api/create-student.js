@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { sessionFromCentralPass, isCentralSession } from '../lib/centralAuth.js';
+import { sessionFromCentralPass, isCentralSession, centralPassProblem } from '../lib/centralAuth.js';
 
 // Sin PIN por defecto: si ADMIN_PIN no está en Vercel, solo se entra desde la Central.
 const ADMIN_PIN = process.env.ADMIN_PIN || null;
@@ -47,7 +47,10 @@ export default async function handler(req, res) {
     // Entrada desde la Central: cambia el pase de 60 s por una sesión de 12 h.
     if (action === 'central_login') {
       const session = sessionFromCentralPass(req.body.token);
-      if (!session) return res.status(401).json({ error: 'El enlace de la Central venció. Ábrelo otra vez desde la Central.' });
+      if (!session) {
+        const why = centralPassProblem(req.body.token);
+        return res.status(401).json({ error: why === 'pase_vencido' ? 'El enlace de la Central venció. Ábrelo otra vez desde la Central.' : `No se pudo entrar desde la Central (${why}).` });
+      }
       return res.status(200).json({ session });
     }
 

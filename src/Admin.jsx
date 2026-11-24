@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // Adapted from the real MET software's admin.jsx. Fixes vs. the original:
 // - Removed the "MET YUL COACH" toggle — that AI coach feature doesn't
@@ -34,6 +34,30 @@ export default function Admin() {
   const [resendModal, setResendModal]   = useState(null);  // estudiante seleccionado
   const [resendExtend, setResendExtend] = useState(false); // checkbox "también extender"
   const [resendDays, setResendDays]     = useState(30);
+
+  // Entrada desde la Central ESY: llega con #central=<pase>; se cambia por una
+  // sesión de 12 h que reemplaza el PIN. La sesión se guarda solo en esta pestaña.
+  useEffect(() => {
+    const m = window.location.hash.match(/central=([^&]+)/);
+    const saved = sessionStorage.getItem("central_session");
+    if (m) history.replaceState(null, "", window.location.pathname);
+    const enter = async (session) => {
+      setPinChecking(true);
+      try {
+        const r = await fetch("/api/create-student", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: session, action: "list" }) });
+        const d = await r.json();
+        if (r.ok) { setPin(session); setAuth(true); setStudents(d.students || []); sessionStorage.setItem("central_session", session); }
+        else sessionStorage.removeItem("central_session");
+      } catch { /* queda el PIN */ }
+      setPinChecking(false);
+    };
+    if (m) {
+      fetch("/api/create-student", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "central_login", token: decodeURIComponent(m[1]) }) })
+        .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+        .then(({ ok, d }) => (ok ? enter(d.session) : setPinError(d.error || "No se pudo entrar desde la Central.")))
+        .catch(() => setPinError("Error de conexión."));
+    } else if (saved) enter(saved);
+  }, []);
 
   const handlePin = async (e) => {
     e.preventDefault();

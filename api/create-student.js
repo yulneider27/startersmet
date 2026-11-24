@@ -1,6 +1,9 @@
 import { createClient } from '@supabase/supabase-js';
+import { sessionFromCentralPass, isCentralSession } from '../lib/centralAuth.js';
 
-const ADMIN_PIN = process.env.ADMIN_PIN || 'esy2026';
+// Sin PIN por defecto: si ADMIN_PIN no está en Vercel, solo se entra desde la Central.
+const ADMIN_PIN = process.env.ADMIN_PIN || null;
+const adminOk = (pin) => (!!ADMIN_PIN && pin === ADMIN_PIN) || isCentralSession(pin);
 
 // Fixes vs. the original MET software version of this file:
 // 1. `hotmart_ref` -> `payment_ref`. Starters' `subscriptions` table
@@ -41,12 +44,19 @@ export default async function handler(req, res) {
 
     const { action } = req.body || {};
 
+    // Entrada desde la Central: cambia el pase de 60 s por una sesión de 12 h.
+    if (action === 'central_login') {
+      const session = sessionFromCentralPass(req.body.token);
+      if (!session) return res.status(401).json({ error: 'El enlace de la Central venció. Ábrelo otra vez desde la Central.' });
+      return res.status(200).json({ session });
+    }
+
     // ---------------------------------------------------------------
     // Admin panel: listar estudiantes.
     // ---------------------------------------------------------------
     if (action === 'list') {
       const { pin } = req.body;
-      if (pin !== ADMIN_PIN) return res.status(401).json({ error: 'PIN incorrecto' });
+      if (!adminOk(pin)) return res.status(401).json({ error: 'PIN incorrecto' });
 
       const { data, error } = await supabase
         .from('subscriptions')
@@ -62,7 +72,7 @@ export default async function handler(req, res) {
     // ---------------------------------------------------------------
     if (action === 'update') {
       const { pin, email: updateEmail, updates } = req.body;
-      if (pin !== ADMIN_PIN) return res.status(401).json({ error: 'PIN incorrecto' });
+      if (!adminOk(pin)) return res.status(401).json({ error: 'PIN incorrecto' });
       if (!updateEmail || !updates) return res.status(400).json({ error: 'Faltan email o updates' });
 
       const { error } = await supabase
@@ -79,7 +89,7 @@ export default async function handler(req, res) {
     // Ahora requiere PIN igual que 'list' y 'update' (ver fix #2 arriba).
     // ---------------------------------------------------------------
     const { pin } = req.body;
-    if (pin !== ADMIN_PIN) return res.status(401).json({ error: 'PIN incorrecto' });
+    if (!adminOk(pin)) return res.status(401).json({ error: 'PIN incorrecto' });
 
     const resendKey = process.env.RESEND_API_KEY;
     const siteUrl    = process.env.SITE_URL || 'https://starters.met-exam.com';

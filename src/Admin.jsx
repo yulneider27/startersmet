@@ -1,5 +1,19 @@
 import { useEffect, useState } from "react";
 
+// Dar acceso, editar, activar/desactivar y reenviar ya se hacen desde la Central.
+// Diciembre 2026: siguen funcionando con aviso. Desde el 1 de enero de 2027: apagado.
+const CENTRAL_URL = "https://central.esyacademy.com";
+const LEGACY_END = "2027-01-01";
+const legacyRetired = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota" }).format(new Date()) >= LEGACY_END;
+function legacyGuard() {
+  if (legacyRetired()) {
+    window.alert(`Esta función ya no está disponible aquí.\n\nHazlo desde la Central: ${CENTRAL_URL}`);
+    return false;
+  }
+  return window.confirm(`Esto ahora se hace desde la Central (${CENTRAL_URL}).\n\nEsta función desaparece de aquí el 31 de diciembre.\n\n¿Quieres continuar de todas formas?`);
+}
+const LEGACY = { opacity: 0.5 };
+
 // Adapted from the real MET software's admin.jsx. Fixes vs. the original:
 // - Removed the "MET YUL COACH" toggle — that AI coach feature doesn't
 //   exist in MET Starters (see Dashboard.jsx, which excludes it on purpose).
@@ -104,6 +118,7 @@ export default function Admin() {
   };
   const createStudent = async (e) => {
     e.preventDefault();
+    if (!legacyGuard()) return;
     setCreating(true);
     try {
       const res = await fetch("/api/create-student", {
@@ -132,6 +147,7 @@ export default function Admin() {
     setCreating(false);
   };
   const toggleActive = async (student) => {
+    if (!legacyGuard()) return;
     try {
       const res = await fetch("/api/create-student", {
         method: "POST",
@@ -182,6 +198,7 @@ export default function Admin() {
     setSaving(false);
   };
   const openResendModal = (student) => {
+    if (!legacyGuard()) return;
     setResendModal(student);
     setResendExtend(false);
     setResendDays(30);
@@ -313,11 +330,15 @@ export default function Admin() {
         </div>
       )}
       <div style={{ padding:"28px 32px", maxWidth:1100, margin:"0 auto" }}>
+        <div style={{ background:"#fffaf0", border:"1px solid rgba(201,162,39,.4)", borderLeft:"4px solid #c9a227", borderRadius:8, padding:"12px 16px", marginBottom:20, fontSize:13, color:"#0c1c2e" }}>
+          <b>{legacyRetired() ? "Dar acceso, editar, activar o desactivar y reenviar ya se hace solo desde la Central." : "Desde el 1 de enero, dar acceso, editar, activar o desactivar y reenviar se hace solo desde la Central."}</b>{" "}
+          Aquí la lista queda para consultar. <a href={CENTRAL_URL} target="_blank" rel="noreferrer">Abrir la Central →</a>
+        </div>
         {/* Tabs */}
         <div style={{ display:"flex", gap:0, borderBottom:"1.5px solid rgba(12,28,46,.1)", marginBottom:24 }}>
           {[["active","Activos"],["inactive","Inactivos / Vencidos"],["new","+ Nuevo Estudiante"]].map(([t,l]) => (
             <button key={t} onClick={() => { setTab(t); setSearch(""); }}
-              style={{ padding:"9px 20px 12px", border:"none", background:"transparent", cursor:"pointer", fontFamily:"inherit", fontSize:13, fontWeight:500, color: tab===t ? "#0c1c2e" : "rgba(12,28,46,.35)", borderBottom: tab===t ? "1.5px solid #0c1c2e" : "1.5px solid transparent", marginBottom:-1.5 }}>
+              style={{ padding:"9px 20px 12px", border:"none", background:"transparent", cursor:"pointer", fontFamily:"inherit", fontSize:13, fontWeight:500, color: tab===t ? "#0c1c2e" : "rgba(12,28,46,.35)", borderBottom: tab===t ? "1.5px solid #0c1c2e" : "1.5px solid transparent", marginBottom:-1.5, ...(t === "new" ? LEGACY : {}) }}>
               {l}{t !== "new" && <span style={{ fontSize:11, color:"rgba(12,28,46,.3)", marginLeft:4 }}>({students.filter(s => t==="active" ? s.active && !isExpired(s.expiry_date) : !s.active || isExpired(s.expiry_date)).length})</span>}
             </button>
           ))}
@@ -426,19 +447,20 @@ export default function Admin() {
                     <button
                       onClick={() => openResendModal(s)}
                       disabled={resending === s.email}
-                      style={{ padding:"6px 14px", background:"rgba(26,122,82,.08)", border:"1px solid rgba(26,122,82,.2)", borderRadius:6, fontFamily:"inherit", fontSize:12, fontWeight:500, cursor: resending===s.email ? "not-allowed":"pointer", color:"#1a7a52", opacity: resending===s.email ? 0.6 : 1 }}>
+                      style={{ ...LEGACY, padding:"6px 14px", background:"rgba(26,122,82,.08)", border:"1px solid rgba(26,122,82,.2)", borderRadius:6, fontFamily:"inherit", fontSize:12, fontWeight:500, cursor: resending===s.email ? "not-allowed":"pointer", color:"#1a7a52", opacity: resending===s.email ? 0.6 : 1 }}>
                       {resending === s.email ? "Enviando..." : "📧 Reenviar"}
                     </button>
-                    <button onClick={() => {
+                    <button title="Ahora se hace desde la Central" onClick={() => {
+                        if (!legacyGuard()) return;
                         setEditing(s);
                         const base = s.expiry_date ? new Date(s.expiry_date) : new Date();
                         setEditDate(base.toISOString().slice(0, 10));
                       }}
-                      style={{ padding:"6px 14px", background:"#f7f7f6", border:"1px solid rgba(12,28,46,.12)", borderRadius:6, fontFamily:"inherit", fontSize:12, fontWeight:500, cursor:"pointer", color:"#0c1c2e" }}>
+                      style={{ ...LEGACY, padding:"6px 14px", background:"#f7f7f6", border:"1px solid rgba(12,28,46,.12)", borderRadius:6, fontFamily:"inherit", fontSize:12, fontWeight:500, cursor:"pointer", color:"#0c1c2e" }}>
                       Editar
                     </button>
                     <button onClick={() => toggleActive(s)}
-                      style={{ padding:"6px 14px", background: s.active ? "rgba(220,50,50,.08)" : "rgba(26,122,82,.08)", border:`1px solid ${s.active ? "rgba(220,50,50,.15)" : "rgba(26,122,82,.15)"}`, borderRadius:6, fontFamily:"inherit", fontSize:12, fontWeight:500, cursor:"pointer", color: s.active ? "#c0392b" : "#1a7a52" }}>
+                      style={{ ...LEGACY, padding:"6px 14px", background: s.active ? "rgba(220,50,50,.08)" : "rgba(26,122,82,.08)", border:`1px solid ${s.active ? "rgba(220,50,50,.15)" : "rgba(26,122,82,.15)"}`, borderRadius:6, fontFamily:"inherit", fontSize:12, fontWeight:500, cursor:"pointer", color: s.active ? "#c0392b" : "#1a7a52" }}>
                       {s.active ? "Desactivar" : "Activar"}
                     </button>
                   </div>
